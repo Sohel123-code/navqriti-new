@@ -3,7 +3,7 @@
 // font sizing, viewport suspension, touch support and a readable HTML fallback.
 import { useEffect, useRef } from "react";
 
-export default function ParticleText({ text = "NavQriti", motionEnabled }) {
+export default function ParticleText({ text = "NavQriti", motionEnabled, color = "#f7f7f5" }) {
   const ref = useRef(null);
   useEffect(() => {
     if (!motionEnabled) return;
@@ -33,7 +33,7 @@ export default function ParticleText({ text = "NavQriti", motionEnabled }) {
       ctx.font = `600 ${size}px "Manrope Variable", Arial`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#f7f7f5";
+      ctx.fillStyle = color;
       ctx.fillText(text, width / 2, height / 2, width * 0.96);
       const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       particles = [];
@@ -76,7 +76,7 @@ export default function ParticleText({ text = "NavQriti", motionEnabled }) {
       frame = requestAnimationFrame(animate);
       if (!visible || document.hidden) return;
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "#f7f7f5";
+      ctx.fillStyle = color;
       for (const particle of particles) {
         const dx = mouse.x - particle.x,
           dy = mouse.y - particle.y,
@@ -115,7 +115,7 @@ export default function ParticleText({ text = "NavQriti", motionEnabled }) {
       canvas.removeEventListener("pointerup", leave);
       if (canvas.parentElement) delete canvas.parentElement.dataset.ready;
     };
-  }, [text, motionEnabled]);
+  }, [text, motionEnabled, color]);
   return (
     <div
       className="footer-particle-word"

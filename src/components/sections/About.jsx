@@ -1,3 +1,4 @@
+import ScrollRevealText from "../ui/ScrollRevealText";
 import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import AnimatedText from "../ui/AnimatedText";
@@ -11,17 +12,17 @@ export default function About({ motionEnabled }) {
           <div data-reveal data-parallax="subtle">
             <SectionHeading number="01">THE NAVQRITI IDEA</SectionHeading>
           </div>
-          <div data-parallax="title">
+          <div data-parallax="title" data-reveal>
             <AnimatedText
               text="From curiosity to real-world impact."
               className="statement"
               motionEnabled={motionEnabled}
             />
             <div className="about-copy" data-reveal>
-              <p>
+              <p><ScrollRevealText>
                 We bring research, engineering and entrepreneurship together to
                 turn bold ideas into working solutions.
-              </p>
+              </ScrollRevealText></p>
             </div>
 
           </div>

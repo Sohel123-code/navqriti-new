@@ -50,7 +50,7 @@ export default function HeroVisual({ heroRef, motionEnabled, toggleMotion }) {
     };
   }, [motionEnabled, ready, failed, heroRef, stage]);
   return (
-    <div className={`hero-visual ${ready ? "is-ready" : ""}`} data-hero-visual>
+    <div className={`hero-visual ${ready ? "is-ready" : ""}`} data-hero-visual data-reveal>
       <div className="visual-cross cross-one" aria-hidden="true">
         +
       </div>

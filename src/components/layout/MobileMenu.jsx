@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { navigation } from "../../data/navigation";
 
-export default function MobileMenu({ open, onClose, showPartnerLink = true }) {
+export default function MobileMenu({ open, onClose, showPartnerLink = true, dark = false }) {
   const ref = useRef(null);
   useEffect(() => {
     if (open && !ref.current.open) {
@@ -29,7 +29,7 @@ export default function MobileMenu({ open, onClose, showPartnerLink = true }) {
   return (
     <dialog
       ref={ref}
-      className="mobile-menu"
+      className={`mobile-menu ${dark ? "mobile-menu--dark" : ""}`}
       aria-label="Navigation"
       data-lenis-prevent
       onCancel={onClose}
@@ -51,7 +51,7 @@ export default function MobileMenu({ open, onClose, showPartnerLink = true }) {
         </button>
       </div>
       <nav>
-        {navigation.map((item, index) => (
+        {navigation.map((item, index) => item.children ? <details className="mobile-nav-group" key={item.label} open={item.children.some(link => window.location.pathname === link.href || window.location.pathname.startsWith(`${link.href}/`))}><summary><span className="mono">0{index + 1}</span>{item.label}<span aria-hidden="true">+</span></summary><div>{item.children.map(link => <a href={link.href} key={link.href} onClick={navigate} aria-current={window.location.pathname === link.href ? "page" : undefined}>{link.label}<ArrowUpRight size={17} /></a>)}</div></details> : (
           <a key={item.href} href={item.href} onClick={navigate}>
             <span className="mono">0{index + 1}</span>
             {item.label}
@@ -59,7 +59,7 @@ export default function MobileMenu({ open, onClose, showPartnerLink = true }) {
           </a>
         ))}
       </nav>
-      {showPartnerLink && <a className="partner-link" href="/contact#partnership-contact" onClick={navigate}>Partner with us <ArrowUpRight size={18} /></a>}
+      {showPartnerLink && <a className="partner-link" href="/contact" onClick={navigate}>Contact <ArrowUpRight size={18} /></a>}
       <p className="eyebrow">Discover. Create. Deploy.</p>
     </dialog>
   );

@@ -36,3 +36,23 @@
 @media(prefers-reduced-motion:reduce){.quantum-page *,.quantum-page *::before{animation:none!important;transition:none!important}}
 
 .quantum-access-title { font-size: clamp(36px, 4.5vw, 62px); line-height: 1.08; margin: 28px 0 24px; }
+
+/* Research content uses the existing dark Quantum visual system. */
+.research-domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:60px}
+.research-domain{min-width:0;padding:30px;border:1px solid #ffffff24;background:linear-gradient(125deg,#171717,#090909)}
+.research-domain h3{font-size:clamp(25px,2.5vw,35px);line-height:1.15;margin:20px 0 16px;max-width:440px}
+.research-domain p,.research-intro{font-size:14px;line-height:1.8;color:var(--q-dim);max-width:620px}
+.research-domain ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:24px 0 0}
+.research-domain li{border:1px solid #ffffff22;border-radius:16px;padding:7px 11px;font-size:11px;line-height:1.5;color:#d1d1cf}
+.research-domain .research-note{font-size:12px;margin-top:22px;border-top:1px solid #ffffff18;padding-top:16px}
+.research-pathway{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.research-pathway li{position:relative}
+.research-pathway li:not(:last-child)::after{content:"";position:absolute;left:16px;top:37px;bottom:-16px;width:1px;background:linear-gradient(#ffffff55,#ffffff12)}
+.research-pathway li>div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:18px}
+.research-pathway .quantum-eyebrow{width:34px;height:34px;border:1px solid #ffffff40;border-radius:50%;display:grid;place-items:center}
+.research-pathway h3{font-size:25px;line-height:1.2;margin-bottom:7px}
+.research-pathway p{font-size:13px;line-height:1.65;color:var(--q-dim)}
+.research-collaboration{padding-top:40px}
+.research-intro{margin-top:28px}
+.research-collaboration .quantum-steps{margin-bottom:35px}
+@media(max-width:600px){.research-domains{grid-template-columns:1fr;gap:18px;margin-bottom:38px}.research-domain{padding:24px}.research-domain h3{font-size:28px}.research-domain p,.research-intro{font-size:13px}.research-desktop-break{display:none}.research-pathway li>div{gap:14px}.research-collaboration{padding-top:25px}}

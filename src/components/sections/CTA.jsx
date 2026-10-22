@@ -1,3 +1,4 @@
+import ScrollRevealText from "../ui/ScrollRevealText";
 import PartnerLink from "../ui/PartnerLink";
 import Container from "../ui/Container";
 
@@ -11,7 +12,7 @@ export default function CTA() {
           </p>
         </div>
         <div className="cta-compact-main" data-reveal>
-          <div><h2>What’s <span className="cta-serif">next?</span></h2><p>Your next idea starts here.</p></div>
+          <div><h2><ScrollRevealText>What’s <span className="cta-serif">next?</span></ScrollRevealText></h2><p><ScrollRevealText>Your next idea starts here.</ScrollRevealText></p></div>
           <PartnerLink dark />
         </div>
       </Container>

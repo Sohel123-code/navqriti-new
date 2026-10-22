@@ -40,7 +40,7 @@ export default function Hero({ motionEnabled, toggleMotion }) {
             toggleMotion={toggleMotion}
           />
         </div>
-        <div className="hero-bottom" data-hero-fade data-parallax="subtle">
+        <div className="hero-bottom" data-hero-fade data-parallax="subtle" data-reveal>
           <p>
             Scientific curiosity.
             <br />

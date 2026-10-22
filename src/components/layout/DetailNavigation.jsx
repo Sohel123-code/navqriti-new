@@ -7,8 +7,8 @@ export default function DetailNavigation({ quantum }) {
       <span className="detail-home-arrow"><ArrowLeft size={18} /></span>
       <span><small>BACK TO HOME</small><strong>NavQriti<span>.</span></strong></span>
     </a>
-    <a className="detail-sibling" href={quantum ? "/ai" : "/quantum"}>
-      {quantum ? "AI" : "Quantum"}<ArrowUpRight size={14} />
+    <a className="detail-sibling" href={quantum ? "/artificial-intelligence" : "/research-technology"}>
+      {quantum ? "AI" : "Research & Technology"}<ArrowUpRight size={14} />
     </a>
   </nav>;
 }

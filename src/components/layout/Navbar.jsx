@@ -3,6 +3,7 @@ import { ArrowUpRight, Menu } from "lucide-react";
 import { navigation } from "../../data/navigation";
 import Container from "../ui/Container";
 import MobileMenu from "./MobileMenu";
+import NavDropdown from "./NavDropdown";
 
 export default function Navbar({ dark = false, mainId = "main", showPartnerLink = true }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -24,14 +25,14 @@ export default function Navbar({ dark = false, mainId = "main", showPartnerLink 
             </span>}
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.map((item) => (
+            {navigation.map((item) => item.children ? <NavDropdown key={item.label} item={item} /> : (
               <a key={item.href} href={item.href} aria-current={window.location.pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}>
                 {item.label}
               </a>
             ))}
           </nav>
           {showPartnerLink && <a className="nav-contact" href="/contact">
-            Partner with us <ArrowUpRight size={17} />
+            Contact <ArrowUpRight size={17} />
           </a>}
           <button
             className="menu-toggle icon-button"
@@ -44,6 +45,7 @@ export default function Navbar({ dark = false, mainId = "main", showPartnerLink 
         </Container>
       </header>
       <MobileMenu
+        dark={dark}
         showPartnerLink={showPartnerLink}
         open={menuOpen}
         onClose={() => setMenuOpen(false)}

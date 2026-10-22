@@ -1,4 +1,15 @@
 @font-face { font-family: "NavQriti Contact"; src: url("/fonts/inter-ai.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+.contact-enquiry-section{padding-block:25px 35px;border-top:1px solid #ffffff30;scroll-margin-top:110px}
+.contact-enquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:25px}
+.contact-enquiry-grid article{padding:28px;border:1px solid #ffffff25;border-radius:16px;background:linear-gradient(145deg,#191c17,#0d0f0b)}
+.contact-enquiry-grid h3{font-size:25px;line-height:1.2;font-weight:450;letter-spacing:-.04em;margin:20px 0 15px}
+.contact-enquiry-grid p{font-size:14px;line-height:1.6;color:#acb3a6;max-width:450px}
+.contact-enquiry-grid button{display:flex;gap:22px;align-items:center;min-height:44px;border-bottom:1px solid #8e9784;margin-top:20px;font-size:13px}
+.contact-direct-email{display:flex;gap:14px;align-items:center;min-height:48px;font-size:20px;margin-top:20px;overflow-wrap:anywhere}
+.contact-requested-enquiry{display:flex;align-items:center;gap:16px;min-height:48px;padding-block:12px;margin-top:25px;font-size:13px;border-bottom:1px solid #aab59c;text-align:left}
+.contact-requested-enquiry svg{flex-shrink:0}
+.contact-page .partnership-contact-action a,.contact-dialog .form-note a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){.contact-enquiry-grid{grid-template-columns:1fr}.contact-enquiry-grid article{padding:24px}.contact-enquiry-grid h3{font-size:24px}.contact-direct-email{font-size:19px}}
 .partnership-page { background: #050505; color: #f4f4f1; font-family: "NavQriti Contact", Arial, sans-serif; min-height: calc(100svh - 88px); }
 .partnership-wrap { width: min(1180px, calc(100% - 100px)); margin-inline: auto; }
 .partnership-intro { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-block: 64px 48px; }

@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#f7f7f5" />
     <style>html[data-detail-page],html[data-detail-page] body{background:#050505}</style>
     <script>
-      if (/^\/(ai|quantum|contact)\/?$/.test(location.pathname)) {
+      if (location.pathname !== "/") {
         document.documentElement.dataset.detailPage = "true";
         const font = document.createElement("link");
         font.rel = "preload"; font.as = "font"; font.type = "font/woff2";
         font.href = "/fonts/inter-ai.woff2"; font.crossOrigin = "anonymous";
         document.head.appendChild(font);
-        if (/^\/ai\/?$/.test(location.pathname)) {
+        if (/^\/(ai|artificial-intelligence)\/?$/.test(location.pathname)) {
           const poster = document.createElement("link");
           poster.rel = "preload"; poster.as = "image";
           poster.href = window.innerWidth < 768 ? "/images/ai/orb-poster-mobile.png" : "/images/ai/orb-poster.png";

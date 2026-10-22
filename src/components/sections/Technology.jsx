@@ -1,3 +1,4 @@
+import ScrollRevealText from "../ui/ScrollRevealText";
 import { lazy, Suspense, useRef } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import Container from "../ui/Container";
@@ -29,12 +30,12 @@ export default function Technology({ motionEnabled }) {
       <Container>
         <SectionHeading number="02">OUR TECHNOLOGY FRONTIERS</SectionHeading>
         <div className="section-intro frontier-heading" data-reveal data-parallax="frontier-title">
-          <h2>
+          <h2><ScrollRevealText>
             Frontier thinking.
             <br />
             <span className="muted">Grounded in purpose.</span>
-          </h2>
-          <p>Technology-led. Problem-driven.</p>
+          </ScrollRevealText></h2>
+          <p><ScrollRevealText>Technology-led. Problem-driven.</ScrollRevealText></p>
         </div>
         <div className="frontier-scroll-track" data-scroll-scene>
         <div
@@ -68,10 +69,10 @@ export default function Technology({ motionEnabled }) {
           <div className="frontier-copy" key={technology.id}>
             <span className="frontier-number mono">/ {technology.number}</span>
             <p className="frontier-tags mono">{technology.tags}</p>
-            <h3>{technology.title}</h3>
-            <p className="frontier-description">{technology.description}</p>
-            {technology.id !== "deeptech" ? <a className="underlined-link" href={technology.id === "quantum" ? "/quantum" : "/ai"}>
-              {technology.id === "quantum" ? "Discover Quantum" : "Discover AI"} <ArrowUpRight size={16} />
+            <h3><ScrollRevealText>{technology.title}</ScrollRevealText></h3>
+            <p className="frontier-description"><ScrollRevealText>{technology.description}</ScrollRevealText></p>
+            {technology.id !== "deeptech" ? <a className="underlined-link" href={technology.id === "quantum" ? "/research-technology" : "/artificial-intelligence"}>
+              {technology.id === "quantum" ? "Explore research" : "Discover AI"} <ArrowUpRight size={16} />
             </a> : <a className="underlined-link" href="#collaborate">
               Our partnerships <ArrowUpRight size={16} />
             </a>}

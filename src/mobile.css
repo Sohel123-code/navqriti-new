@@ -15,7 +15,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .app .desktop-nav a,.app .purpose-dots button { min-height: 48px; min-width: 44px; }
   .app .phase-picker button { min-height: 45px; }
   .app .underlined-link,.app .text-link,.app .scroll-cue,.app .nav-contact,.app .phase-picker button { min-height: 44px; }
-  .app .ai-pill,.app .ai-motion-control,.app .ai-demo-tabs button,.app .quantum-modes button,.app .quantum-hero-foot button,.app .quantum-round-link,.app .quantum-footer a { min-height: 48px; }
+  .app .ai-pill,.app .ai-motion-control,.app .quantum-modes button,.app .quantum-hero-foot button,.app .quantum-round-link,.app .quantum-footer a { min-height: 48px; }
   .detail-navigation .detail-home,.detail-navigation .detail-sibling { min-height: 44px; }
   .detail-navigation { left: max(12px,env(safe-area-inset-left)); bottom: max(12px,env(safe-area-inset-bottom)); }
   .app .contact-dialog input,.app .contact-dialog select,.app .contact-dialog textarea { font-size: 16px; min-height: 48px; }
@@ -89,10 +89,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .app .ai-hero { min-height: 0; padding-top: clamp(265px,77vw,380px); padding-bottom: 105px; }
   .app .ai-motion-control { position: relative; inset: auto; transform: none; width: fit-content; margin: 25px auto 0; }
   .app .ai-hero-side>p { font-size: 16px; line-height: 1.5; }
-  .app .ai-demo-tabs { gap: 4px; }
-  .app .ai-demo-tabs button { flex: 1; font-size: 12px; padding: 8px 5px; }
-  .app .ai-feedback p { font-size: 14px; line-height: 1.7; }
-  .app .ai-code pre { font-size: 12px; }
   .app .ai-terminal { padding: 18px; }
   .app .ai-terminal-row { flex-wrap: wrap; }
   .app .ai-workflow-art { padding: 14px; }
@@ -118,9 +114,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .app .ai-solution, .app .ai-workflow-card { grid-template-columns: minmax(0, 1fr); }
   .app .ai-workflow-card { position: relative; top: auto; }
   .app .ai-workflow-card > div, .app .ai-solution > div { min-width: 0; }
-  .app .ai-dashboard-frame { width: 100%; }
-  .app .ai-demo-content { grid-template-columns: minmax(0, 1fr); }
-  .app .ai-dashboard header, .app .ai-dashboard footer { flex-wrap: wrap; }
   .app .quantum-hero { height: auto; max-height: none; }
   .app .quantum-hero-shade { background: linear-gradient(90deg, #000c, #0007), linear-gradient(0deg, #050505, transparent 50%, #0005); }
   .app .quantum-campus-grid { grid-template-columns: minmax(0, 1fr); }
@@ -152,8 +145,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .app[data-cinematic="true"] [data-parallax="counter"],
   .app[data-cinematic="true"] [data-parallax="subtle"] { translate: none; }
   .app .ai-hero .ai-kicker { font-size: 11px; line-height: 1.6; }
-  .app .ai-demo-tabs button { min-width: 0; white-space: normal; }
-  .app .ai-code pre { max-width: 100%; overscroll-behavior-x: contain; }
   .app .ai-workflow-art { min-width: 0; }
   .app .ai-terminal { min-width: 0; overflow-wrap: anywhere; }
   .app .ai-solution-art > div { padding: 20px; min-width: 0; }

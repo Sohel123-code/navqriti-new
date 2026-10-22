@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { isPagePath, normalizePath, preloadPage } from "../../pages/pageLoaders";
+import { getRoute } from "../../data/routes";
 
 // Keep the document, fonts and loaded modules alive between pages.
 // Real hrefs still support refresh, new tabs and native same-page anchors.
@@ -35,6 +36,7 @@ export default function RouteTransition({ motionEnabled, onNavigate }) {
       await animation.finished.catch(() => {});
     };
     const run = async (url, pop = false) => {
+      url.pathname = normalizePath(url.pathname);
       const ticket = ++sequence;
       busy = true;
       const scrollY = document.body.style.position === "fixed" ? -(parseFloat(document.body.style.top) || 0) : window.scrollY;
@@ -47,7 +49,7 @@ export default function RouteTransition({ motionEnabled, onNavigate }) {
       // Attach a handler immediately; failures fall back to native navigation.
       const prepared = loading.then(() => true, () => false);
       if (motion.current) {
-        flushSync(() => setTransition({ home: nextPath === "/", label: nextPath === "/" ? "Home" : nextPath === "/contact" ? "Partner with us" : nextPath === "/ai" ? "AI" : "Quantum" }));
+        flushSync(() => setTransition({ home: nextPath === "/", label: getRoute(nextPath)?.title ?? "NavQriti" }));
         await fade(0, 1, 160);
       }
       const ready = await prepared;

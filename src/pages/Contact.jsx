@@ -1,46 +1,17 @@
+import ScrollRevealText from "../components/ui/ScrollRevealText";
 import { useEffect } from "react";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { contactEmail } from "../data/contact";
+import { enquiryTypes } from "../data/organisation";
 import "../contact.css";
-import { contactEmail as email } from "../data/contact";
 
+const descriptions = ["Questions about NavQriti and our work.", "Scientific questions, research support and joint investigations.", "Discuss a product, platform or demonstration request.", "Programmes, innovation initiatives and collaboration proposals."];
 export default function Contact({ onContact }) {
-  useEffect(() => {
-    document.title = "NavQriti — Partnerships";
-    const theme = document.querySelector('meta[name="theme-color"]');
-    const description = document.querySelector('meta[name="description"]');
-    const previousTheme = theme?.content;
-    const previousDescription = description?.content;
-    theme?.setAttribute("content", "#050505");
-    description?.setAttribute("content", "Explore NavQriti AI tools, campus computing and research partnerships.");
-    return () => {
-      if (previousTheme) theme.content = previousTheme;
-      if (previousDescription) description.content = previousDescription;
-    };
-  }, []);
-  return <main id="main" className="partnership-page">
-    <div className="partnership-wrap">
-      <section className="partnership-intro" aria-labelledby="partnership-title">
-        <div>
-          <p className="partnership-kicker">NAVQRITI / PARTNERSHIPS</p>
-          <h1 id="partnership-title">Access possibilities.<br /><span>Build together.</span></h1>
-          <p>AI tools and campus computing. One partnership.</p>
-        </div>
-        <div className="partnership-orbit" aria-hidden="true"><i /><i /><i /><span /></div>
-      </section>
-      <section id="opportunities" className="partnership-opportunities" aria-labelledby="opportunities-title">
-        <h2 id="opportunities-title" className="partnership-kicker">01 / WORK WITH NAVQRITI</h2>
-        <div className="partnership-offering-row"><div><h3>AI access</h3><p>Claude & GPT, with research support.</p></div><a href="/ai#ai-workflow">Explore AI <ArrowUpRight size={17} /></a></div>
-        <div className="partnership-offering-row"><div><h3>Campus GPU access</h3><p>Shared computing for students and faculty.</p></div><a href="/quantum#quantum-campus">Explore Quantum <ArrowUpRight size={17} /></a></div>
-      </section>
-      <section id="partnership-contact" className="partnership-contact" aria-labelledby="partnership-contact-title">
-        <div><p className="partnership-kicker">02 / LET’S CONNECT</p><h2 id="partnership-contact-title">Partner with us.</h2></div>
-        <div className="partnership-contact-action">
-          <button className="partner-link" onClick={onContact}>{email ? "Prepare an enquiry" : "Prepare a partnership brief"}{email ? <ArrowUpRight size={18} /> : <Download size={18} />}</button>
-          <p>{email ? "Opens your email app. You choose when to send." : "Download a brief. Direct enquiries are not connected yet."}</p>
-          {email && <a href={`mailto:${email}`}>{email}</a>}
-        </div>
-      </section>
-      <footer className="partnership-footer"><span>NAVQRITI / LEARN. RESEARCH. BUILD.</span><a href="/">Back to home <ArrowUpRight size={16} /></a></footer>
-    </div>
-  </main>;
+  useEffect(() => { document.title = "NavQriti — Contact"; }, []);
+  const requested = new URLSearchParams(window.location.search).get("enquiry");
+  return <main id="main" className="partnership-page contact-page"><div className="partnership-wrap">
+    <section className="partnership-intro" aria-labelledby="contact-page-title"><div data-reveal><p className="partnership-kicker">NAVQRITI / CONTACT</p><h1 id="contact-page-title"><ScrollRevealText>A conversation.<br /><span>A new possibility.</span></ScrollRevealText></h1><p><ScrollRevealText>Connect with us about research, technology, learning or collaboration.</ScrollRevealText></p>{enquiryTypes.includes(requested) && <button className="contact-requested-enquiry" onClick={() => onContact(requested)}>Prepare {requested.toLowerCase()} enquiry <ArrowUpRight size={17} /></button>}</div><div className="partnership-orbit" aria-hidden="true"><i /><i /><i /><span /></div></section>
+    <section id="contact-enquiries" className="contact-enquiry-section" aria-labelledby="contact-enquiries-title"><h2 id="contact-enquiries-title" className="partnership-kicker" data-reveal><ScrollRevealText>01 / HOW CAN WE HELP?</ScrollRevealText></h2><div className="contact-enquiry-grid">{enquiryTypes.map((type, index) => <article key={type} data-reveal><span className="partnership-kicker">0{index + 1}</span><h3><ScrollRevealText>{type}</ScrollRevealText></h3><p><ScrollRevealText>{descriptions[index]}</ScrollRevealText></p><button onClick={() => onContact(type)}>Prepare enquiry <ArrowUpRight size={17} /></button></article>)}</div></section>
+    <section id="partnership-contact" className="partnership-contact" aria-labelledby="contact-direct-title"><div data-reveal><p className="partnership-kicker">02 / REACH US DIRECTLY</p><h2 id="contact-direct-title"><ScrollRevealText>Let’s connect.</ScrollRevealText></h2><a className="contact-direct-email" href={`mailto:${contactEmail}`}><Mail size={19} />{contactEmail}</a></div><div className="partnership-contact-action" data-reveal><p><ScrollRevealText>The enquiry form prepares a draft in your email application. Review and send it when you are ready.</ScrollRevealText></p><p><ScrollRevealText>Share a non-confidential outline first. Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms of Use</a>.</ScrollRevealText></p></div></section>
+  </div></main>;
 }

@@ -1,0 +1,8 @@
+reveal-text{display:inline}
+reveal-word{display:inline-block;max-width:100%;overflow-wrap:anywhere;vertical-align:baseline;transform-origin:center bottom}
+hover-text{display:inline}
+hover-word{display:inline-block;max-width:100%;white-space:nowrap}
+hover-letter{display:inline-block;transform-origin:center bottom}
+.text-effect-accessible{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+@media(prefers-reduced-motion:reduce){reveal-word,hover-letter{transform:none!important;filter:none!important;opacity:1!important}}
+@media print{reveal-word{transform:none!important;filter:none!important;opacity:1!important}}

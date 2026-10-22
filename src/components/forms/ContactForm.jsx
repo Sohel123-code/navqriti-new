@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Download, X } from "lucide-react";
-import { solutions } from "../../data/solutions";
+import { enquiryTypes } from "../../data/organisation";
 import CursorDotTrail from "../ui/CursorDotTrail";
 import { contactEmail } from "../../data/contact";
 
-export default function ContactForm({ open, onClose, motionEnabled, dark = false }) {
+export default function ContactForm({ open, onClose, motionEnabled, dark = false, initialInterest = "General enquiry" }) {
   const ref = useRef(null);
   const [complete, setComplete] = useState(false);
   useEffect(() => {
@@ -38,6 +38,7 @@ export default function ContactForm({ open, onClose, motionEnabled, dark = false
       ref={ref}
       aria-labelledby="contact-title"
       onCancel={onClose}
+      onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -122,15 +123,8 @@ export default function ContactForm({ open, onClose, motionEnabled, dark = false
             </label>
             <label>
               Area of interest
-              <select name="interest" defaultValue="">
-                <option value="" disabled>
-                  Select a capability
-                </option>
-                {solutions.map((solution) => (
-                  <option key={solution.id}>{solution.title}</option>
-                ))}
-                <option>Research partnership</option>
-                <option>Something new</option>
+              <select name="interest" defaultValue={initialInterest} required>
+                {enquiryTypes.map(type => <option key={type}>{type}</option>)}
               </select>
             </label>
             <label>
@@ -149,6 +143,7 @@ export default function ContactForm({ open, onClose, motionEnabled, dark = false
                 ? "This opens your email app with a prepared enquiry. You choose when to send it."
                 : "Prepare a downloadable brief. Direct enquiries will be available when our contact channel is connected."}
             </p>
+            <p className="form-note">Please avoid confidential research or sensitive personal information. <a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></p>
             <button className="button button--dark form-submit" type="submit">
               {contactEmail
                 ? "Prepare email enquiry"

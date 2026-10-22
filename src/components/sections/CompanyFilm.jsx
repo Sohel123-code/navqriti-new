@@ -68,11 +68,11 @@ export default function CompanyFilm({ motionEnabled }) {
   };
 
   return <section ref={section} className={`quantum-film ${motionEnabled ? "quantum-film--animated" : ""}`} id="vision-mission" aria-labelledby="quantum-film-title">
-    <div className="quantum-film-heading quantum-wrap">
+    <div className="quantum-film-heading quantum-wrap" data-reveal>
       <h2 id="quantum-film-title">The thinking behind <span>what comes next.</span></h2>
       <p className="quantum-eyebrow">THE NAVQRITI FILM</p>
     </div>
-    <div ref={scrollFrame} className="quantum-film-scroll">
+    <div ref={scrollFrame} className="quantum-film-scroll" data-reveal>
       <Motion.div className="quantum-film-frame" style={motionEnabled ? { scale, borderRadius } : undefined}>
         <video ref={video} src={ready ? film : undefined} poster="/videos/company/navqriti-company-film-poster.jpg" preload="none" playsInline muted loop disablePictureInPicture controls={false} onPlay={() => { video.current.playbackRate = 2; setPlaying(true); }} onPause={() => setPlaying(false)} onError={() => setFailed(true)} aria-label="NavQriti: vision, mission, technology focus and values" />
         {!failed && <Motion.button className="quantum-film-toggle" style={motionEnabled ? { scale: controlScale } : undefined} onClick={togglePlayback} aria-label={playing ? "Pause company film" : "Play company film"} title={playing ? "Pause" : "Play"}>
@@ -81,7 +81,7 @@ export default function CompanyFilm({ motionEnabled }) {
         {failed && <div className="quantum-film-error"><p>The film couldn’t load.</p><a href={film}>Open the video directly</a></div>}
       </Motion.div>
     </div>
-    <details className="quantum-film-transcript quantum-wrap">
+    <details className="quantum-film-transcript quantum-wrap" data-reveal>
       <summary>Read the film transcript</summary>
       <p>NavQriti is a research, technology and innovation organisation, turning new knowledge into deployable solutions.</p>
       <p>Our vision: advance frontier technologies and create meaningful progress for society. Our mission: integrate research, engineering and innovation to solve real-world problems and create measurable value.</p>
