@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { aiCapabilities } from "../../data/aiCapabilities";
 import useSceneReady from "../../hooks/useSceneReady";
+import useEnhancedVisuals from "../../hooks/useEnhancedVisuals";
 import SceneBoundary from "./SceneBoundary";
 import "../../ai-capability-ribbon.css";
 
@@ -17,10 +18,11 @@ export default function AICapabilityRibbon({ motionEnabled }) {
   const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [pageVisible, setPageVisible] = useState(!document.hidden);
+  const [pageVisible, setPageVisible] = useState(true);
   const root = useRef(null);
   const drag = useRef(null);
   const sceneReady = useSceneReady(root);
+  const enhanced = useEnhancedVisuals();
   const capability = aiCapabilities[selected];
   const playing = motionEnabled && !paused;
 
@@ -28,12 +30,20 @@ export default function AICapabilityRibbon({ motionEnabled }) {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .25 });
     observer.observe(root.current);
     const onVisibility = () => setPageVisible(!document.hidden);
+    onVisibility();
     document.addEventListener("visibilitychange", onVisibility);
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", onVisibility); };
   }, []);
 
   useEffect(() => {
     if (!playing || !visible || !pageVisible || focused || dragging) return;
+    if (!enhanced) {
+      const timer = setInterval(() => {
+        playhead.current = Math.round(playhead.current) + 1;
+        setSelected(wrap(playhead.current));
+      }, 5000);
+      return () => clearInterval(timer);
+    }
     let frame, last = performance.now(), lastIndex = wrap(Math.round(playhead.current));
     const advance = now => {
       const dt = Math.min((now - last) / 1000, .05);
@@ -48,7 +58,7 @@ export default function AICapabilityRibbon({ motionEnabled }) {
     };
     frame = requestAnimationFrame(advance);
     return () => cancelAnimationFrame(frame);
-  }, [playing, visible, pageVisible, focused, dragging]);
+  }, [playing, visible, pageVisible, focused, dragging, enhanced]);
 
   const jump = value => {
     playhead.current = value;
@@ -88,7 +98,8 @@ export default function AICapabilityRibbon({ motionEnabled }) {
     <div className="capability-ribbon-stage" aria-hidden="true"
       onPointerDown={event => { if (event.button !== 0) return; drag.current = { x: event.clientX, y: event.clientY }; setDragging(true); event.currentTarget.setPointerCapture(event.pointerId); }}
       onPointerUp={finishDrag} onPointerCancel={finishDrag}>
-      <div ref={fallback} className="capability-ribbon-fallback">{[-2, -1, 0, 1, 2].map(offset => <div key={offset} style={{ "--offset": offset }}><img src={aiCapabilities[wrap(selected + offset)].image} alt="" loading="lazy" draggable="false" /></div>)}</div>
+      {enhanced ? <div ref={fallback} className="capability-ribbon-fallback">{[-2, -1, 0, 1, 2].map(offset => <div key={offset} style={{ "--offset": offset }}><img src={aiCapabilities[wrap(selected + offset)].image} alt="" loading="lazy" draggable="false" /></div>)}</div> :
+        <img className="capability-still" src={capability.image} alt="" loading="lazy" draggable="false" />}
       {sceneReady && motionEnabled && <SceneBoundary><Suspense fallback={null}><CapabilityRibbonScene playhead={playhead} moving={playing && visible && pageVisible && !focused && !dragging} /></Suspense></SceneBoundary>}
       <span className="capability-ribbon-hint">DRAG TO EXPLORE</span>
     </div>

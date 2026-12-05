@@ -10,7 +10,7 @@ function sampleWord(word) {
   const pen = canvas.getContext("2d", { willReadFrequently: true });
   pen.textAlign = "center";
   pen.textBaseline = "middle";
-  pen.font = `${word === "Q" ? "italic 500" : "650"} ${word === "NavQriti" ? 190 : 230}px ${word === "Q" ? "Georgia" : '"Manrope Variable", Arial'}`;
+  pen.font = `${word === "Q" ? "italic 500" : "650"} ${word === "NavQriti" ? 190 : 230}px ${word === "Q" ? "Roboto" : '"Roboto", Arial'}`;
   pen.fillText(word, 550, 135);
   const pixels = pen.getImageData(0, 0, 1100, 280).data;
   const points = [];
@@ -97,7 +97,7 @@ export default function NameScene({
         uRatio: { value: renderer.getPixelRatio() },
         uScale: { value: 1 },
       },
-      vertexShader: `attribute float aSize; uniform float uRatio; uniform float uScale; varying float shade; void main(){vec4 p=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*p; gl_PointSize=aSize*uRatio*uScale; shade=0.18+0.2*(sin(position.z*0.08)*0.5+0.5);}`,
+      vertexShader: `attribute float aSize; uniform float uRatio; uniform float uScale; varying float shade; void main(){vec4 p=modelViewMatrix*vec4(position,1.); gl_Position=projectionMatrix*p; gl_PointSize=aSize*uRatio*uScale; shade=0.65+0.2*(sin(position.z*0.08)*0.5+0.5);}`,
       fragmentShader: `varying float shade; void main(){vec2 p=gl_PointCoord-.5; float r=length(p); if(r>.5)discard; float highlight=max(0.,1.-length(p-vec2(-.14,.16))*2.); gl_FragColor=vec4(vec3(shade+highlight*.18),1.-smoothstep(.35,.5,r));}`,
       transparent: true,
       depthWrite: false,

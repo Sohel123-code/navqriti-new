@@ -1,6 +1,6 @@
 import ScrollRevealText from "../components/ui/ScrollRevealText";
 import { products, platforms, platformNote } from "../data/offerings";
-import { OfferingHero, OfferingIcon, Reveal, SectionTitle, OfferingClose } from "../components/offerings/OfferingPrimitives";
+import { OfferingHero, OfferingIcon, Reveal, SectionTitle } from "../components/offerings/OfferingPrimitives";
 import "../offerings.css";
 
 const details = {
@@ -10,5 +10,5 @@ const details = {
 };
 export default function OfferingDetail({ pathname, motionEnabled, toggleMotion }) {
   const detail = details[pathname];
-  return <main id="main" className="off-page off-detail" data-motion={motionEnabled}><OfferingHero label={detail.label} title={detail.title} description={detail.item.description} motionEnabled={motionEnabled} toggleMotion={toggleMotion} background={pathname.includes("compass") ? "Pulse" : pathname.includes("nxtmove") ? "Plasma" : "Mist"}><div className="off-detail-emblem" aria-hidden="true"><OfferingIcon name={detail.item.icon} size={100} /><i /><i /></div></OfferingHero><section className="off-wrap off-section"><a className="off-text-link off-back-link" href={detail.parent}>← All {detail.parentName.toLowerCase()}</a><Reveal motionEnabled={motionEnabled}><SectionTitle number="01" eyebrow={detail.item.audience || detail.item.status} title={detail.item.title} /></Reveal><div className="off-detail-steps">{detail.steps.map(([title, text], index) => <Reveal as="article" motionEnabled={motionEnabled} key={title}><span className="off-eyebrow">0{index + 1}</span><h3><ScrollRevealText>{title}</ScrollRevealText></h3><p><ScrollRevealText>{text}</ScrollRevealText></p></Reveal>)}</div>{detail.note && <p className="off-note">{detail.note}</p>}</section><OfferingClose motionEnabled={motionEnabled} /></main>;
+  return <main id="main" className="off-page off-detail" data-motion={motionEnabled}><OfferingHero label={detail.label} title={detail.title} description={detail.item.description} motionEnabled={motionEnabled} toggleMotion={toggleMotion} background={pathname.includes("compass") ? "Pulse" : pathname.includes("nxtmove") ? "Plasma" : "Mist"}><div className="off-detail-emblem" aria-hidden="true"><OfferingIcon name={detail.item.icon} size={100} /><i /><i /></div></OfferingHero><section className="off-wrap off-section"><a className="off-text-link off-back-link" href={detail.parent}>← All {detail.parentName.toLowerCase()}</a><Reveal motionEnabled={motionEnabled}><SectionTitle number="01" eyebrow={detail.item.audience || detail.item.status} title={detail.item.title} /></Reveal><div className="off-detail-steps">{detail.steps.map(([title, text], index) => <Reveal as="article" motionEnabled={motionEnabled} key={title}><span className="off-eyebrow">0{index + 1}</span><h3><ScrollRevealText>{title}</ScrollRevealText></h3><p><ScrollRevealText>{text}</ScrollRevealText></p></Reveal>)}</div>{detail.note && <p className="off-note">{detail.note}</p>}</section></main>;
 }

@@ -5,6 +5,8 @@ import { createGlobe } from "../objects/Globe";
 import { createNetwork } from "../objects/Network";
 import { createParticles } from "../objects/Particles";
 import { getSceneScroll } from "../../animations/gsap/parallax";
+import { getSceneBudget } from "../../utils/deviceProfile";
+import createRenderLoop from "../../utils/renderLoop";
 
 export default function HeroScene({
   stage,
@@ -22,10 +24,11 @@ export default function HeroScene({
   useEffect(() => {
     const host = hostRef.current;
     const scroll = getSceneScroll(host);
+    const budget = getSceneBudget();
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: budget.antialias,
         alpha: true,
         powerPreference: "low-power",
       });
@@ -33,7 +36,7 @@ export default function HeroScene({
       onError();
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, budget.dpr));
     renderer.setClearColor(0xf7f7f5, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -42,12 +45,17 @@ export default function HeroScene({
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
     camera.position.set(0, 0.3, 9.6);
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
-    const env = pmrem.fromScene(room, 0.04, 0.1, 100, { size: 128 });
-    scene.environment = env.texture;
-    room.dispose();
-    scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+    // Weak devices skip the prefiltered environment; lights alone keep the form readable.
+    let pmrem = null;
+    let env = null;
+    if (budget.environment) {
+      pmrem = new THREE.PMREMGenerator(renderer);
+      const room = new RoomEnvironment();
+      env = pmrem.fromScene(room, 0.04, 0.1, 100, { size: 128 });
+      scene.environment = env.texture;
+      room.dispose();
+    }
+    scene.add(new THREE.AmbientLight(0xffffff, budget.environment ? 1.2 : 1.9));
     const keyLight = new THREE.DirectionalLight(0xffffff, 5);
     keyLight.position.set(3, 5, 4);
     scene.add(keyLight);
@@ -57,11 +65,10 @@ export default function HeroScene({
     sculpture.add(globe.group, network.group);
     sculpture.rotation.set(0.12, 0, -0.28);
     scene.add(sculpture);
-    const particles = createParticles();
+    const particles = createParticles(Math.max(60, Math.round(180 * budget.detail)));
     scene.add(particles);
     let visible = true;
     let pageVisible = !document.hidden;
-    let frame;
     let lastTime = 0;
     let elapsed = 0;
     let previousStage = stage;
@@ -82,6 +89,7 @@ export default function HeroScene({
     observer.observe(host);
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      loop.setVisible(visible);
       needsRender = true;
     });
     visibility.observe(host);
@@ -96,7 +104,6 @@ export default function HeroScene({
     renderer.domElement.addEventListener("webglcontextlost", contextLost);
     resize();
     const render = (time) => {
-      frame = requestAnimationFrame(render);
       const delta = Math.min((time - lastTime) / 1000 || 0, 0.05);
       lastTime = time;
       const state = stateRef.current;
@@ -138,10 +145,7 @@ export default function HeroScene({
       });
       globe.core.rotation.y = elapsed * 0.16;
       globe.wire.rotation.y = -elapsed * 0.08;
-      network.nodes.forEach(({ mesh, positions }, i) => {
-        mesh.position.lerp(positions[state.stage], blend);
-        mesh.rotation.set(elapsed * 0.16 + i, elapsed * 0.12, i);
-      });
+      network.update(state.stage, elapsed, blend);
       const scale = state.stage === 1 ? 0.68 : 1;
       globe.core.scale.lerp(targetScale.setScalar(scale), blend);
       renderer.render(scene, camera);
@@ -151,9 +155,9 @@ export default function HeroScene({
       }
       needsRender = false;
     };
-    frame = requestAnimationFrame(render);
+    const loop = createRenderLoop(render, { maxFps: budget.maxFps });
     return () => {
-      cancelAnimationFrame(frame);
+      loop.dispose();
       observer.disconnect();
       visibility.disconnect();
       document.removeEventListener("visibilitychange", changeVisibility);
@@ -168,10 +172,11 @@ export default function HeroScene({
             : [object.material]
           ).forEach((material) => materials.add(material));
       });
+      network.group.dispose();
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
-      env.dispose();
-      pmrem.dispose();
+      env?.dispose();
+      pmrem?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();

@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
+import useMediaQuery from "./useMediaQuery";
 
 export default function useMousePosition(elementRef, enabled = true) {
   const position = useRef({ x: 0, y: 0 });
+  const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
   useEffect(() => {
     const element = elementRef.current;
-    if (!element || !enabled) return;
+    if (!element || !enabled || !finePointer) return;
     const move = (event) => {
       const box = element.getBoundingClientRect();
       position.current = {
@@ -27,6 +29,6 @@ export default function useMousePosition(elementRef, enabled = true) {
       element.removeEventListener("pointerup", release);
       reset();
     };
-  }, [elementRef, enabled]);
+  }, [elementRef, enabled, finePointer]);
   return position;
 }

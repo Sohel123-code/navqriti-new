@@ -1,14 +1,17 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "@fontsource/ibm-plex-mono/latin-400.css";
 import App from "./App";
-import "./index.css";
+import { applyDeviceAttributes } from "./utils/deviceProfile";
+import { normalizePath, loadPage } from "./pages/pageLoaders";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
-import "./cinematic.css";
-import "./purpose.css";
-import "./mobile.css";
+applyDeviceAttributes();
+
+const root = document.getElementById("root");
+const path = normalizePath(location.pathname);
+if (root.dataset.page === path) {
+  loadPage(path).then(({ default: Page }) => {
+    ReactDOM.hydrateRoot(root, <React.StrictMode><App initialPath={path} initialPage={Page} /></React.StrictMode>);
+  });
+} else {
+  ReactDOM.createRoot(root).render(<React.StrictMode><App /></React.StrictMode>);
+}

@@ -1,6 +1,6 @@
 import ScrollRevealText from "../ui/ScrollRevealText";
 import { useId, useState } from "react";
-import { motion as Motion } from "framer-motion";
+import { MotionConfig, motion as Motion } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { OfferingIcon } from "./OfferingPrimitives";
 import "./expanded-cards.css";
@@ -10,7 +10,7 @@ import "./expanded-cards.css";
 export default function ExpandedCards({ items, motionEnabled }) {
   const [active, setActive] = useState(0);
   const id = useId();
-  return <div className="off-expanded-cards">
+  return <MotionConfig reducedMotion={motionEnabled ? "never" : "always"}><div className="off-expanded-cards">
     {items.map((item, index) => {
       const open = active === index;
       return <Motion.article key={item.id} id={item.id} className="off-expanded-card" data-open={open}
@@ -33,5 +33,5 @@ export default function ExpandedCards({ items, motionEnabled }) {
         </div>
       </Motion.article>;
     })}
-  </div>;
+  </div></MotionConfig>;
 }

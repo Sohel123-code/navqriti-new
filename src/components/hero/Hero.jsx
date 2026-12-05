@@ -41,18 +41,7 @@ export default function Hero({ motionEnabled, toggleMotion }) {
           />
         </div>
         <div className="hero-bottom" data-hero-fade data-parallax="subtle" data-reveal>
-          <p>
-            Scientific curiosity.
-            <br />
-            <strong>Real-world possibility.</strong>
-          </p>
-          <div className="hero-disciplines mono">
-            <span>RESEARCH</span>
-            <span>TECHNOLOGY</span>
-            <span>INNOVATION</span>
-            <span>IMPACT</span>
-          </div>
-          <a href="#about" className="scroll-cue">
+          <a href="#frontiers" className="scroll-cue">
             <span className="mono">SCROLL TO DISCOVER</span>
             <ArrowDownRight size={23} />
           </a>

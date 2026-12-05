@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { aiCapabilities } from "../../data/aiCapabilities";
+import { getSceneBudget } from "../../utils/deviceProfile";
+import createRenderLoop from "../../utils/renderLoop";
 
 // Subdivided image panels bow towards the camera, matching the reference ribbon.
 export default function CapabilityRibbonScene({ playhead, moving }) {
@@ -9,21 +11,22 @@ export default function CapabilityRibbonScene({ playhead, moving }) {
   useEffect(() => { settings.current = { moving }; }, [moving]);
   useEffect(() => {
     const host = root.current;
+    const budget = getSceneBudget();
     let renderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); } catch { return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    try { renderer = new THREE.WebGLRenderer({ antialias: budget.antialias, alpha: true, powerPreference: "low-power" }); } catch { return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, budget.dpr));
     renderer.setClearColor(0x000000, 0);
     host.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, .1, 30);
     camera.position.z = 8;
     const width = 2.45, height = 2.8, pitch = 2.57;
-    const geometry = new THREE.PlaneGeometry(width, height, 40, 4);
+    const geometry = new THREE.PlaneGeometry(width, height, budget.segments, Math.max(2, Math.round(budget.segments / 10)));
     const textures = [];
     const materials = [];
     const panels = [];
     const loader = new THREE.TextureLoader();
-    let disposed = false, loaded = 0, ready = false, dirty = true, frame, last = 0, time = 0;
+    let disposed = false, loaded = 0, ready = false, dirty = true, last = 0, time = 0;
     let visible = true, current = playhead.current, pointer = 0, tilt = 0;
     const wrap = value => ((value % aiCapabilities.length) + aiCapabilities.length) % aiCapabilities.length;
     aiCapabilities.forEach(item => {
@@ -60,13 +63,17 @@ export default function CapabilityRibbonScene({ playhead, moving }) {
       materials.forEach(material => { material.uniforms.uHalfWidth.value = halfWidth; }); dirty = true;
     };
     const observer = new ResizeObserver(resize); observer.observe(host);
-    const intersection = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; dirty = true; }); intersection.observe(host);
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      dirty = true;
+      loop.setVisible(visible);
+    });
+    intersection.observe(host);
     const onPointer = event => { const bounds = host.getBoundingClientRect(); pointer = (event.clientY - bounds.top) / bounds.height - .5; };
     const leave = () => { pointer = 0; };
     host.parentElement.addEventListener("pointermove", onPointer);
     host.parentElement.addEventListener("pointerleave", leave);
     const draw = now => {
-      frame = requestAnimationFrame(draw);
       const dt = Math.min((now - last) / 1000, .04); last = now;
       if (!visible || document.hidden || !ready) return;
       const { moving: animate } = settings.current;
@@ -91,10 +98,10 @@ export default function CapabilityRibbonScene({ playhead, moving }) {
       });
       renderer.render(scene, camera); host.dataset.ready = "true"; dirty = false;
     };
-    resize(); frame = requestAnimationFrame(draw);
+    resize(); const loop = createRenderLoop(draw, { maxFps: budget.maxFps });
     const parent = host.parentElement;
     return () => {
-      disposed = true; cancelAnimationFrame(frame); observer.disconnect(); intersection.disconnect();
+      disposed = true; loop.dispose(); observer.disconnect(); intersection.disconnect();
       parent.removeEventListener("pointermove", onPointer); parent.removeEventListener("pointerleave", leave);
       geometry.dispose(); materials.forEach(material => material.dispose()); textures.forEach(texture => texture.dispose());
       renderer.dispose(); renderer.domElement.remove();

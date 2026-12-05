@@ -1,0 +1,193 @@
+/* Launch design system. ID scoping gives shared tokens priority over legacy,
+   asynchronously loaded page styles without hiding overflow or clipping copy. */
+@font-face {
+  font-family: Roboto;
+  src: url('/fonts/roboto-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000, U+0002, U+000D, U+00A1-00A8, U+00AA-00AF, U+00B1-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+02BC, U+02C6, U+02DA, U+02DC, U+0300-0301, U+0303, U+0309, U+0323, U+2002, U+2009, U+200B, U+201E, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+/* Separate the faces by glyph coverage so missing symbols use the system fallback. */
+@font-face {
+  font-family: Roboto;
+  src: url('/fonts/roboto-ui-wght.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0, U+00A9, U+00B0, U+00B7, U+2010-2015, U+2018-201D, U+2022, U+2026;
+}
+:root {
+  --font-sans: Roboto, Arial, sans-serif;
+  --mono: var(--font-sans);
+  --font-mono: var(--font-sans);
+  --type-hero: clamp(44px, 5.7vw, 80px);
+  --type-section: clamp(32px, 3.6vw, 48px);
+  --type-card: 24px;
+  --type-subhead: 18px;
+  --type-section-compact: clamp(28px, 2.5vw, 36px);
+  --type-body: 16px;
+  --type-small: 14px;
+  --type-label: 12px;
+  --space-section: 64px;
+  --space-heading: 32px;
+  --page-gutter: 32px;
+  --content-width: 1280px;
+  --accent-violet: #7c3aed;
+  --accent-cyan: #06b6d4;
+}
+html { font-family: var(--font-sans); }
+#root *, #root *::before, #root *::after { font-family: var(--font-sans); }
+::selection { background: #5b21b6; color: #fff; -webkit-text-fill-color: #fff; }
+#root *::selection { background: #5b21b6; color: #fff; -webkit-text-fill-color: #fff; }
+#root .app main h1 { font-size: var(--type-hero); line-height: 1.08; font-weight: 500; letter-spacing: -.045em; }
+#root .app main h2 { font-size: var(--type-section); line-height: 1.15; font-weight: 500; letter-spacing: -.035em; }
+#root .app main h3 { font-size: var(--type-card); line-height: 1.3; font-weight: 500; letter-spacing: -.02em; }
+#root .app main p, #root .app main li { font-size: var(--type-body); line-height: 1.65; }
+#root .app main :is(.eyebrow,.mono,.off-eyebrow,.quantum-eyebrow,.ai-kicker,.ai-mini,.section-label,.partnership-eyebrow) { font-size: var(--type-label); line-height: 1.6; letter-spacing: .07em; }
+#root .app main :is(.ai-access-note,.off-note,.off-journey-note,.frontier-tags) { font-size: var(--type-small); }
+#root .text-reveal { color: inherit; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; }
+#root :is(h1,h2,h3,h4) { overflow-wrap: anywhere; }
+#root .app main h4 { font-size: var(--type-subhead); line-height: 1.4; }
+#root :is(h1,h2,h3) em { font-style: normal; }
+#root :is(input,textarea,select) { font-size: 16px; line-height: 1.5; }
+#root :is(button,a) { overflow-wrap: break-word; }
+#root :is(.container,.off-wrap,.quantum-wrap,.ai-wrap) { width: min(var(--content-width), calc(100% - var(--page-gutter) * 2)); margin-inline: auto; }
+#root :is(.section-pad,.off-section,.ai-section,.quantum-path,.quantum-campus,.quantum-lab,.off-close) { padding-block: var(--space-section); }
+#root :is(.ai-heading,.off-section-title,.section-intro,.quantum-section-top,.quantum-path-heading) { margin-bottom: var(--space-heading); }
+#root :is(.hero-copy,.off-hero-copy,.ai-hero-content,.quantum-hero-copy) { min-width: 0; transform: none; translate: none; }
+#root .hero-main { grid-template-columns: minmax(0,1fr) minmax(0,1fr); min-height: 560px; padding-block: 48px 32px; gap: 24px; }
+#root .hero-copy { padding: 0; pointer-events: auto; }
+#root .hero-copy h1 { margin-block: 24px; }
+#root .hero-line { display: block; overflow: visible; }
+#root .hero-description { max-width: 38em; margin-top: 24px; }
+#root .hero-visual { width: 100%; margin: 0; min-height: 0; height: 480px; translate: none; scale: 1; rotate: none; }
+#root .hero-eyebrow { max-width: 100%; white-space: normal; }
+#root .hero-bottom { padding-block: 24px; }
+#root .brand { display: flex; align-items: center; width: auto; min-width: 0; overflow: visible; mix-blend-mode: normal; }
+#root .brand-wordmark { font-size: 28px; line-height: 1.2; font-weight: 750; color: inherit; }
+#root .technology .frontier-heading { translate: none; margin-bottom: 32px; }
+#root [data-parallax='title'], #root [data-parallax='frontier-title'], #root .about-grid, #root .about-grid > :last-child { translate: none; rotate: none; }
+#root .identity-visual { translate: none; scale: 1; height: 280px; }
+#root .identity-story { padding-block: 24px 0; margin-top: 32px; }
+#root .identity-fallback { font-size: clamp(54px,9vw,120px); }
+#root .frontier-scroll-track { height: auto; }
+#root .frontier-scroll-track .frontier-frame { position: relative; top: auto; height: auto; min-height: 480px; }
+#root .off-hero { min-height: 560px; }
+#root .off-hero-content { padding-block: 64px 48px; }
+#root .off-hero--split .off-hero-content { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 40px; }
+#root .off-hero h1 { margin-block: 24px; }
+#root .off-hero-meta { margin-top: 32px; }
+#root .off-program-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+#root .ai-hero { min-height: 660px; padding-top: 320px; padding-bottom: 56px; }
+#root .ai-orb { height: 440px; }
+#root .ai-hero-content { position: relative; margin-top: 0; padding: 0; }
+#root .ai-hero h1 { font-size: var(--type-hero); }
+#root .ai-hero-side { max-width: 38em; }
+#root .ai-heading { max-width: 760px; }
+#root .ai-heading .ai-description { max-width: 620px; }
+#root .ai-motion-control { bottom: 16px; }
+#root .ai-closing-compact { padding-block: 40px; }
+#root .quantum-hero { height: auto; min-height: 600px; max-height: none; background: radial-gradient(ellipse at 80% 40%,#20212d,transparent 65%),#080808; }
+#root .quantum-hero-copy { padding-block: 64px 48px; }
+#root .quantum-hero-foot { padding-bottom: 32px; }
+#root .quantum-section-top { grid-template-columns: minmax(0,.8fr) minmax(0,1.6fr) minmax(0,1fr); }
+#root .story-slides { padding-block: var(--space-section); }
+#root .story-head { margin-bottom: 24px; }
+#root .story-wrap { width: min(var(--content-width), calc(100% - var(--page-gutter) * 2)); margin-inline: auto; }
+#root .quantum-field-fallback { opacity: .65; inset: 12%; }
+#root .quantum-field-fallback svg { width: 100%; height: 100%; fill: none; stroke: #d1d1e0; stroke-width: 1; }
+#root .app main .legal-body h2 { font-size: var(--type-card); line-height: 1.3; }
+#root .app main .legal-contents h2 { font-size: var(--type-small); }
+#root .app main .partnership-kicker { font-size: var(--type-label); letter-spacing: .07em; }
+#root .site-footer { padding-top: 48px; }
+#root .site-footer-signature { width: 240px; height: 72px; margin: 20px 0 20px auto; }
+#root .site-footer-signature .footer-particle-word { height: 72px; }
+#root .site-footer-signature .footer-particle-word > span, #root .footer-signature-label { display: block; font-size: 48px; line-height: 72px; font-weight: 600; letter-spacing: -.045em; text-align: right; }
+#root .site-footer nav h2 { font-size: 14px; line-height: 1.5; }
+#root .site-footer :is(p,a,button) { font-size: var(--type-small); }
+#root .site-footer .site-footer-brand { font-size: 28px; }
+#root .site-footer-bottom p { font-size: var(--type-label); }
+@media (max-width: 1023px) {
+  :root { --page-gutter: 24px; --space-section: 48px; }
+  #root .hero-main { min-height: 0; }
+  #root .hero-visual { height: 360px; }
+  #root .off-hero--split .off-hero-content { gap: 24px; }
+  #root .site-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+  #root .site-footer-intro { grid-column: 1/-1; }
+}
+@media (max-width: 767px) {
+  :root { --page-gutter: 20px; --space-section: 40px; --space-heading: 24px; --type-hero: clamp(36px,10vw,48px); --type-section: clamp(28px,7.5vw,36px); --type-card: 22px; }
+  #root .shared-navbar .navbar-inner { gap: 12px; }
+  #root .shared-navbar .brand { width: auto; margin-right: auto; }
+  #root .brand-wordmark { font-size: 25px; }
+  #root .shared-navbar .nav-contact { margin-left: 0; font-size: 14px; padding: 10px 12px; }
+  #root .hero-main { grid-template-columns: minmax(0,1fr); padding-block: 32px 16px; gap: 20px; }
+  #root .hero-copy h1 { margin-block: 20px; }
+  #root .hero-visual { height: 300px; max-width: 480px; margin-inline: auto; }
+  #root .hero-scene-poster { inset: 30px 0 95px; }
+  #root .visual-controls { width: 100%; left: 0; }
+  #root .phase-picker { justify-content: space-between; }
+  #root .visual-caption p { font-size: 14px; }
+  #root .hero-description { margin-top: 20px; }
+  #root .hero-bottom { gap: 20px; padding-block: 20px; }
+  #root .section-intro, #root .quantum-section-top { display: block; }
+  #root .section-intro p { margin-top: 16px; }
+  #root .identity-visual { height: 210px; }
+  #root .identity-bottom nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  #root .identity-bottom nav button { min-height: 60px; }
+  #root .frontier-frame { min-height: 0; padding: 20px; }
+  #root .frontier-copy { padding: 20px 0; }
+  #root .frontier-visual { min-height: 0; height: 230px; }
+  #root .frontier-number, #root .frontier-tags { margin-block: 12px; }
+  #root .frontier-copy h3 { min-height: 0; }
+  #root .off-hero { min-height: 0; }
+  #root .off-hero-content { padding-block: 40px 32px; }
+  #root .off-hero--split .off-hero-content { grid-template-columns: minmax(0,1fr); }
+  #root .off-hero-meta { flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+  #root .off-layer-composition { height: 300px; max-width: 380px; }
+  #root .off-wormhole { height: auto; }
+  #root .off-wormhole-stage { position: relative; top: auto; height: auto; min-height: 0; max-height: none; }
+  #root .off-wormhole-content { padding-block: 40px; }
+  #root .off-journey-caption { display: none; }
+  #root .off-journey-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin-top: 24px; }
+  #root .off-journey-steps li { opacity: 1; color: #e5e5e5; font-size: 14px; }
+  #root .off-journey-steps small { display: block; font-size: 14px; line-height: 1.6; color: #bdbdbd; }
+  #root .off-program-card { min-height: 0; }
+  #root .off-audiences { grid-template-columns: 1fr; }
+  #root .ai-hero { min-height: 0; padding: 0 0 24px; }
+  #root .ai-orb { position: relative; inset: auto; transform: none; height: 220px; width: 100%; margin: 0; }
+  #root .ai-hero-content { display: block; padding: 0; text-align: left; }
+  #root .ai-hero-side { margin-top: 24px; }
+  #root .ai-hero :is(h1,p) { text-align: left; }
+  #root .ai-actions { justify-content: flex-start; }
+  #root .ai-hero-side .ai-actions { align-items: flex-start; }
+  #root .ai-hero-side .ai-pill { width: auto; text-align: left; }
+  #root .ai-motion-control { margin: 12px 20px 0 auto; }
+  #root .ai-heading { text-align: left; }
+  #root .ai-heading .ai-description { margin: 16px 0 0; }
+  #root .ai-heading h2 { margin-top: 16px; }
+  #root .ai-support-grid, #root .ai-audience-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  #root .ai-info-card { min-height: 0; padding: 24px; }
+  #root .quantum-hero { min-height: 0; height: auto; }
+  #root .quantum-hero-copy { padding-block: 40px 32px; }
+  #root .quantum-hero-foot { gap: 16px; padding-bottom: 24px; }
+  #root .quantum-hero-bottom { margin-top: 24px; }
+  #root .quantum-section-top h2 { margin-block: 16px; }
+  #root .quantum-lab-stage { height: 300px; }
+  #root .story-head { margin-bottom: 20px; }
+  #root .site-footer { padding-top: 32px; }
+  #root .site-footer-signature { width: 180px; height: 60px; margin-block: 16px; }
+  #root .footer-signature-label { font-size: 36px; line-height: 60px; }
+  #root .site-footer nav a { font-size: 14px; }
+  #root .site-footer-grid { gap: 24px 16px; }
+  #root .site-footer-bottom { align-items: flex-start; }
+}
+@media (max-width: 359px) {
+  :root { --page-gutter: 16px; }
+  #root .shared-navbar .navbar-inner { gap: 8px; }
+  #root .brand-wordmark { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}

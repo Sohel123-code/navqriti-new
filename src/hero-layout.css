@@ -1,0 +1,34 @@
+/* One opening screen per route, accounting for the actual sticky navbar.
+   Minimum heights allow long copy, zoom and short screens to grow naturally. */
+.app {
+  --nav-height: 89px;
+  --hero-height: calc(100svh - var(--nav-height));
+}
+#root .app :is(.hero, .off-hero, .ai-hero, .quantum-hero, .partnership-intro, .legal-heading, .module-page) {
+  min-height: var(--hero-height);
+  height: auto;
+  max-height: none;
+}
+#root .app .hero > .container {
+  min-height: var(--hero-height);
+  display: flex;
+  flex-direction: column;
+}
+#root .app .hero-main { flex: 1; min-height: 0; }
+#root .app .hero-bottom { flex-shrink: 0; }
+#root .app .off-hero { display: grid; align-items: center; }
+#root .app .off-hero-content { width: min(var(--content-width), calc(100% - var(--page-gutter) * 2)); }
+#root .app .ai-hero { display: flex; flex-direction: column; justify-content: center; }
+#root .app .quantum-hero-copy { margin-block: auto; }
+#root .app .legal-page { padding-top: 0; }
+#root .app .legal-heading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(32px, 6svh, 64px);
+}
+#root .app .module-page { display: grid; align-items: center; }
+@media (max-width: 650px) {
+  .app { --nav-height: 73px; }
+  #root .app .hero-visual { height: clamp(220px, 35svh, 300px); }
+}

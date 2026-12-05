@@ -1,6 +1,7 @@
+import MotionCards from "../components/offerings/MotionCards";
 import ScrollRevealText from "../components/ui/ScrollRevealText";
 import { useState } from "react";
-import { OfferingHero, Reveal, SectionTitle, MotionCards, OfferingClose, OfferingIcon } from "../components/offerings/OfferingPrimitives";
+import { OfferingHero, Reveal, SectionTitle, OfferingIcon } from "../components/offerings/OfferingPrimitives";
 import { values } from "../data/organisation";
 import { journey } from "../data/offerings";
 import "../offerings.css";
@@ -16,6 +17,6 @@ export default function About({ motionEnabled, toggleMotion }) {
     <section className="off-wrap off-section" aria-labelledby="about-philosophy"><Reveal motionEnabled={motionEnabled}><SectionTitle number="03" eyebrow="OUR CORE PHILOSOPHY" title={<span id="about-philosophy">Discover. Create. Deploy.</span>} /></Reveal><div className="off-detail-steps">{[["Discover", "Knowledge creates possibility."], ["Create", "Innovation creates capability."], ["Deploy", "Technology creates scale. Impact creates purpose."]].map(([title, description], index) => <Reveal as="article" motionEnabled={motionEnabled} key={title}><span className="off-eyebrow">0{index + 1}</span><h3><ScrollRevealText>{title}</ScrollRevealText></h3><p><ScrollRevealText>{description}</ScrollRevealText></p></Reveal>)}</div></section>
     <section className="off-wrap off-section off-capability-split" aria-labelledby="about-values"><Reveal motionEnabled={motionEnabled}><SectionTitle number="04" eyebrow="CORE VALUES" title={<span id="about-values">How we think.<br />How we act.</span>}>Evidence, responsibility and execution guide the work.</SectionTitle></Reveal><MotionCards items={values} motionEnabled={motionEnabled} /></section>
     <section className="off-wrap off-section" aria-labelledby="about-impact"><Reveal motionEnabled={motionEnabled}><SectionTitle number="05" eyebrow="RESEARCH TO IMPACT" title={<span id="about-impact">One connected journey.</span>} /></Reveal><ol className="org-journey">{journey.map(([title, text], index) => <li key={title}><span className="off-eyebrow">0{index + 1}</span><h3><ScrollRevealText>{title}</ScrollRevealText></h3><p><ScrollRevealText>{text}</ScrollRevealText></p></li>)}</ol></section>
-    <OfferingClose motionEnabled={motionEnabled} />
+
   </main>;
 }

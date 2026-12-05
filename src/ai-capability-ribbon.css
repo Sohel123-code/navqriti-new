@@ -5,6 +5,7 @@
 .capability-ribbon-top .ai-mini{font-size:9px}
 .capability-ribbon-stage{position:relative;height:clamp(320px,36vw,560px);overflow:hidden;touch-action:pan-y;cursor:grab;background:transparent;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .capability-ribbon-stage:active{cursor:grabbing}
+.capability-still { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px 12px 36px; }
 .capability-ribbon-webgl{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .capability-ribbon-webgl[data-ready=true]{opacity:1}
 .capability-ribbon-webgl canvas{display:block;width:100%;height:100%}

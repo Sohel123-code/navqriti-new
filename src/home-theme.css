@@ -1,0 +1,72 @@
+/* Homepage uses the same charcoal/white palette as the detail pages.
+   Scoped selectors also override legacy light styles in lazy-loaded sections. */
+.app--home {
+  --paper: #050505;
+  --ink: #f7f7f5;
+  --muted: #b3b3ad;
+  --line: #303030;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+}
+.app--home :is(.hero, .about, .technology, .story-slides, .industries) { background: var(--paper); }
+.app--home .hero h1 { text-shadow: none; }
+.app--home .hero-bottom { justify-content: flex-end; }
+.app--home :is(.muted, .hero-period, .story-head h2 span) { color: #a6a6a0; }
+.app--home :is(.hero-description, .hero-bottom > p, .visual-caption p,
+  .phase-picker button, .about-copy p, .section-intro > p, .identity-top,
+  .identity-caption, .identity-bottom nav button, .frontier-frame-top,
+  .frontier-axis, .frontier-number, .frontier-tags, .frontier-description,
+  .frontier-controls nav button, .story-head p, .story-dots button,
+  .industries p:not(.eyebrow), .stakeholder-row .mono) { color: var(--muted); }
+.app--home :is(.hero-bottom strong, .phase-picker button.active,
+  .identity-bottom nav button[aria-pressed='true'], .frontier-controls nav button[aria-pressed='true'],
+  .frontier-pause, .story-dots button.is-active, .story-arrows button) { color: var(--ink); }
+.app--home :is(.section-index, .phase-picker, .visual-caption button,
+  .frontier-frame, .frontier-frame-top, .frontier-controls,
+  .frontier-pause, .story-controls, .story-arrows button) { border-color: var(--line); }
+.app--home .phase-picker button.active { border-bottom-color: var(--ink); }
+.app--home :is(.identity-bottom nav button::before, .frontier-frame-top i,
+  [aria-pressed='true'] > .frontier-dot, .story-dots button.is-active i) { background: var(--ink); }
+.app--home .story-dots button:not(.is-active) i { background: #555; }
+.app--home .story-arrows button:hover { background: #242424; border-color: #707070; }
+.app--home .orbital-guide { border-color: #303030; }
+.app--home .orbital-guide::before { border-color: #282828; }
+.app--home .hero-particles:not([data-ready='true'])::before { background-image: radial-gradient(#ddd 1px, transparent 1px); }
+.app--home .frontier-frame { background: radial-gradient(ellipse at 28% 44%, #202020, #0d0d0d 65%); }
+.frontier-illustration {
+  position: absolute;
+  inset: 6% 4% 14%;
+  width: 92%;
+  height: 80%;
+  color: #d0d4df;
+  pointer-events: none;
+}
+.frontier-visual:has(.frontier-canvas[data-ready="true"]) .frontier-illustration { visibility: hidden; }
+.app--home .story-stage { border: 1px solid var(--line); }
+.app--home .story-stage:focus-visible { outline-color: var(--ink); }
+.app--home .icon-button:hover { background: #242424; }
+
+/* Pointer feedback is event-driven: no idle loops or layout-changing scale. */
+@media (hover: hover) and (pointer: fine) {
+  .app--home:not(.motion-paused) :is(.nav-contact, .phase-picker button,
+    .identity-bottom nav button, .frontier-pause, .visual-caption button,
+    .story-arrows button, .story-dots button, .text-link, .underlined-link) {
+    transition: color .22s ease, background-color .22s ease, border-color .22s ease;
+  }
+  .app--home .nav-contact:hover { background: var(--ink); color: var(--paper); }
+  .app--home :is(.phase-picker button, .identity-bottom nav button, .story-dots button):hover { color: #fff; }
+  .app--home .phase-picker button:hover { border-bottom-color: #a6a6a0; }
+  .app--home :is(.text-link, .underlined-link):hover { color: #67e8f9; }
+}
+
+/* Pair foreground and background in the same scoped rule. The earlier grouped
+   active-state selector has higher specificity than an unscoped hover rule. */
+#root .app--home :is(.frontier-pause, .visual-caption button, .story-arrows button):focus-visible {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  #root .app--home :is(.frontier-pause, .visual-caption button, .story-arrows button):hover {
+    background: var(--ink); color: var(--paper); border-color: var(--ink);
+  }
+}

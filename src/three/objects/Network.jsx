@@ -1,7 +1,6 @@
 import * as THREE from "three";
 
 export function createNetwork() {
-  const group = new THREE.Group();
   const material = new THREE.MeshStandardMaterial({
     color: 0x333333,
     metalness: 0.7,
@@ -9,10 +8,13 @@ export function createNetwork() {
   });
   const geometry = new THREE.BoxGeometry(0.09, 0.09, 0.09);
   const nodes = [];
-  for (let i = 0; i < 30; i++) {
+  const group = new THREE.InstancedMesh(geometry, material, 30);
+  group.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  group.frustumCulled = false;
+  const transform = new THREE.Object3D();
+  for (let i = 0; i < group.count; i++) {
     const angle = i * 2.39996;
     const radius = 2.3 + (i % 5) * 0.12;
-    const mesh = new THREE.Mesh(geometry, material);
     const scatter = new THREE.Vector3(
       Math.cos(angle) * radius,
       Math.sin(angle) * radius,
@@ -28,9 +30,19 @@ export function createNetwork() {
       Math.sin(angle) * 0.8,
       Math.sin(angle) * 2.25,
     );
-    mesh.position.copy(scatter);
-    group.add(mesh);
-    nodes.push({ mesh, positions: [scatter, structured, deploy] });
+    nodes.push({ position: scatter.clone(), targets: [scatter, structured, deploy] });
+    transform.position.copy(scatter);
+    transform.updateMatrix();
+    group.setMatrixAt(i, transform.matrix);
   }
-  return { group, nodes };
+  const update = (stage, elapsed, blend) => {
+    nodes.forEach(({ position, targets }, i) => {
+      transform.position.copy(position.lerp(targets[stage], blend));
+      transform.rotation.set(elapsed * 0.16 + i, elapsed * 0.12, i);
+      transform.updateMatrix();
+      group.setMatrixAt(i, transform.matrix);
+    });
+    group.instanceMatrix.needsUpdate = true;
+  };
+  return { group, update };
 }

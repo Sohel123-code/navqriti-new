@@ -1,6 +1,6 @@
 import ScrollRevealText from "../components/ui/ScrollRevealText";
 import PartnerLink from "../components/ui/PartnerLink";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Cpu, GraduationCap, Pause, Play, Sparkles } from "lucide-react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import AIParticleHero from "../components/hero/AIParticleHero";
@@ -9,6 +9,7 @@ import SceneBoundary from "../components/ui/SceneBoundary";
 import { aiAudiences, aiPathway, ecosystemSupport } from "../data/aiPageContent";
 import "../ai.css";
 
+import useSceneReady from '../hooks/useSceneReady';
 const LiquidImage = lazy(() => import("../components/ui/LiquidImage"));
 const closingAlt = "Two figures supporting each other across a particle landscape";
 function Reveal(props) {
@@ -16,6 +17,23 @@ function Reveal(props) {
 }
 function ClosingImage() {
   return <img className="ai-liquid-fallback" src="/images/ai/closing.png" alt={closingAlt} loading="lazy" />;
+}
+
+function ApproachImage({ file }) {
+  const frame = useRef(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNear(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "240px 0px" });
+    observer.observe(frame.current);
+    return () => observer.disconnect();
+  }, []);
+  const image = <img src={`/images/ai/${file}`} alt="" width="512" height="512" loading="lazy" decoding="async" />;
+  return <div ref={frame} className="ai-approach-art">{near && image}<noscript>{image}</noscript></div>;
 }
 
 function Heading({ number, label, title, children }) {
@@ -34,6 +52,8 @@ function WorkflowGraphic({ stage }) {
 }
 
 export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) {
+  const closingRef = useRef(null);
+  const closingReady = useSceneReady(closingRef);
   useEffect(() => {
     document.title = "NavQriti AI — Build with AI. Own the Understanding.";
     const theme = document.querySelector('meta[name="theme-color"]');
@@ -41,7 +61,7 @@ export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) 
     const previous = description?.content;
     theme?.setAttribute("content", "#000000");
     description?.setAttribute("content", "Explore NavQriti’s AI ecosystem access, institutional support and practical pathways for learning, research and responsible application. Build with AI. Own the understanding.");
-    return () => { theme?.setAttribute("content", "#f7f7f5"); if (previous) description?.setAttribute("content", previous); };
+    return () => { theme?.setAttribute("content", "#050505"); if (previous) description?.setAttribute("content", previous); };
   }, []);
   return <div className={`ai-page ${motionEnabled ? "" : "ai-still"}`}>
     <main id="ai-main">
@@ -57,10 +77,10 @@ export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) 
       <section className="ai-section ai-wrap" id="ai-challenge">
         <Reveal motionEnabled={motionEnabled}><Heading number="02" label="OUR APPROACH" title={<>EXPLORE WITH PURPOSE.<br />BUILD UNDERSTANDING.</>}>Practical experimentation meets critical understanding. Connect AI methods, models and workflows with research questions, institutional priorities and real-world problems.</Heading></Reveal>
         <div className="ai-challenges">{[
-          ["barrier-access.jpg", "Explore AI systems", "Assess model capabilities across learning, research, analysis, design and problem-solving.", Cpu],
-          ["barrier-guidance.jpg", "Build practical skills", "Learn through guided experimentation, prototyping and project-based work.", Sparkles],
-          ["barrier-understanding.jpg", "Apply responsibly", "Understand outputs, limitations and reliability, with privacy, security and verification built in.", GraduationCap],
-        ].map(([img, text, detail, Icon], i) => <Reveal key={text} order={i} motionEnabled={motionEnabled}><img src={`/images/ai/${img}`} alt="" loading="lazy" /><h3><ScrollRevealText><span><Icon size={19} /></span>{text}</ScrollRevealText></h3><p className="ai-description ai-approach-copy"><ScrollRevealText>{detail}</ScrollRevealText></p></Reveal>)}</div>
+          ["barrier-access.jpg", "Explore AI systems", "Explore AI for learning, research and problem-solving.", Cpu],
+          ["barrier-guidance.jpg", "Build practical skills", "Learn through guided experiments and hands-on projects.", Sparkles],
+          ["barrier-understanding.jpg", "Apply responsibly", "Verify outputs, understand limitations and protect privacy.", GraduationCap],
+        ].map(([img, text, detail, Icon], i) => <Reveal key={text} order={i} motionEnabled={motionEnabled}><ApproachImage file={img} /><h3><span className="ai-approach-icon" aria-hidden="true"><Icon size={19} /></span><ScrollRevealText>{text}</ScrollRevealText></h3><p className="ai-description ai-approach-copy"><ScrollRevealText>{detail}</ScrollRevealText></p></Reveal>)}</div>
 
       </section>
 
@@ -110,10 +130,10 @@ export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) 
       </section>
 
       <section className="ai-closing ai-closing-compact">
-        <div className="ai-closing-image" data-reveal>
+        <div ref={closingRef} className="ai-closing-image" data-reveal>
           <SceneBoundary fallback={<ClosingImage />}>
             <Suspense fallback={<ClosingImage />}>
-              <LiquidImage src="/images/ai/closing.png" alt={closingAlt} motionEnabled={motionEnabled} contain reveal={false} />
+              {closingReady ? <LiquidImage src="/images/ai/closing.png" alt={closingAlt} motionEnabled={motionEnabled} contain reveal={false} /> : <ClosingImage />}
             </Suspense>
           </SceneBoundary>
         </div>

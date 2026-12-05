@@ -10,7 +10,7 @@ export default function About({ motionEnabled }) {
       <Container>
         <div className="about-grid">
           <div data-reveal data-parallax="subtle">
-            <SectionHeading number="01">THE NAVQRITI IDEA</SectionHeading>
+            <SectionHeading number="02">THE NAVQRITI IDEA</SectionHeading>
           </div>
           <div data-parallax="title" data-reveal>
             <AnimatedText

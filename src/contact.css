@@ -1,4 +1,4 @@
-@font-face { font-family: "NavQriti Contact"; src: url("/fonts/inter-ai.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
+
 .contact-enquiry-section{padding-block:25px 35px;border-top:1px solid #ffffff30;scroll-margin-top:110px}
 .contact-enquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:25px}
 .contact-enquiry-grid article{padding:28px;border:1px solid #ffffff25;border-radius:16px;background:linear-gradient(145deg,#191c17,#0d0f0b)}

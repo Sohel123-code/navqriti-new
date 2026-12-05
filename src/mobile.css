@@ -177,3 +177,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .app .ai-workflow-card { position: relative; top: auto; }
   .app .quantum-hero { min-height: 650px; height: auto; }
 }
+
+/* Defensive layout: long words, dense labels and grid/flex children wrap or
+   shrink instead of colliding with neighbours or widening the page. */
+.app :is(h1, h2, h3, p, li, a, button, summary, dt, dd, .mono) { overflow-wrap: break-word; }
+.app :is(.frontier-frame, .quantum-lab-stage, .ai-solution, .ai-workflow-card, .hero-visual, .identity-visual, .purpose-stage, .contact-dialog-inner) { max-width: 100%; }
+.app :is(.hero-main, .frontier-frame, .quantum-campus-grid, .ai-solution, .ai-workflow-card, .site-footer-grid, .purpose-controls) > * { min-width: 0; }
+.app .quantum-field-caption { max-width: 100%; }
+.app :is(.phase-picker, .quantum-modes, .quantum-lab-controls, .frontier-controls) { flex-wrap: wrap; }

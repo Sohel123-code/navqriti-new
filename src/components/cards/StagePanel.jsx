@@ -1,3 +1,5 @@
+import "./stage-panel.css";
+
 const headlines = [
   "Question everything.",
   "Connect the evidence.",

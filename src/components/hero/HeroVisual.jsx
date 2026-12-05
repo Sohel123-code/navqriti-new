@@ -3,6 +3,7 @@ import { Pause, Play } from "lucide-react";
 import useMousePosition from "../../hooks/useMousePosition";
 import useSceneReady from "../../hooks/useSceneReady";
 import SceneBoundary from "../ui/SceneBoundary";
+import { homePosterSizes, homePosterSrcSet } from "../../data/homePoster";
 const HeroScene = lazy(() => import("../../three/scenes/HeroScene"));
 const phases = [
   { title: "Discover", detail: "New questions. New possibilities." },
@@ -22,7 +23,7 @@ export default function HeroVisual({ heroRef, motionEnabled, toggleMotion }) {
     setReady(false);
   }, []);
   useEffect(() => {
-    if (!motionEnabled || (!ready && !failed)) return;
+    if (!motionEnabled || (!ready && !failed && sceneReady)) return;
     let timer;
     let visible = false;
     const restart = () => {
@@ -48,9 +49,9 @@ export default function HeroVisual({ heroRef, motionEnabled, toggleMotion }) {
       observer.disconnect();
       document.removeEventListener("visibilitychange", restart);
     };
-  }, [motionEnabled, ready, failed, heroRef, stage]);
+  }, [motionEnabled, ready, failed, sceneReady, heroRef, stage]);
   return (
-    <div className={`hero-visual ${ready ? "is-ready" : ""}`} data-hero-visual data-reveal>
+    <div className={`hero-visual ${ready && sceneReady ? "is-ready" : ""}`} data-hero-visual>
       <div className="visual-cross cross-one" aria-hidden="true">
         +
       </div>
@@ -58,17 +59,14 @@ export default function HeroVisual({ heroRef, motionEnabled, toggleMotion }) {
         +
       </div>
       <div className="orbital-guide" aria-hidden="true" />
-      <div className="visual-topline mono">
-        <span>THE NAVQRITI CONTINUUM</span>
-        <span>FIG. 001</span>
-      </div>
       <picture className="hero-scene-poster" aria-hidden="true">
         <source
           media="(max-width: 650px)"
-          srcSet="/images/hero/navqriti-orbit-mobile.png"
+          srcSet={homePosterSrcSet}
+          sizes={homePosterSizes}
         />
         <img
-          src="/images/hero/navqriti-orbit.png"
+          src="/images/hero/navqriti-orbit.webp"
           alt=""
           fetchPriority="high"
           decoding="async"
@@ -87,16 +85,6 @@ export default function HeroVisual({ heroRef, motionEnabled, toggleMotion }) {
           </Suspense>
         </SceneBoundary>
       )}
-      <div className="scene-label label-research">
-        <span className="tiny-dot" />
-        RESEARCH
-        <span className="leader" />
-      </div>
-      <div className="scene-label label-impact">
-        <span className="leader" />
-        REAL-WORLD IMPACT
-        <span className="tiny-dot" />
-      </div>
       <div className="visual-controls">
         <div
           className="phase-picker"

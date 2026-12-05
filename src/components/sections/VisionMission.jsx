@@ -3,6 +3,7 @@ import Container from "../ui/Container";
 import SectionHeading from "../ui/SectionHeading";
 import VideoCarousel from "../ui/VideoCarousel";
 import { purposeSlides } from "../../data/purpose";
+import "../../purpose.css";
 
 export default function VisionMission({ motionEnabled }) {
   return (

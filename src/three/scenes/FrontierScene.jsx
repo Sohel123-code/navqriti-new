@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { getSceneScroll } from "../../animations/gsap/parallax";
+import { getSceneBudget } from "../../utils/deviceProfile";
+import createRenderLoop from "../../utils/renderLoop";
 
 export default function FrontierScene({ active, motionEnabled }) {
   const hostRef = useRef(null);
@@ -12,29 +14,35 @@ export default function FrontierScene({ active, motionEnabled }) {
   useEffect(() => {
     const host = hostRef.current;
     const scroll = getSceneScroll(host);
+    const budget = getSceneBudget();
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        antialias: budget.antialias,
         powerPreference: "low-power",
       });
     } catch {
       return;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, budget.dpr));
     renderer.setClearColor(0xffffff, 0);
     host.appendChild(renderer.domElement);
     host.dataset.ready = "true";
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
     camera.position.set(0, 0.2, 9.5);
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
-    const environment = pmrem.fromScene(room, 0.04, 0.1, 100, { size: 128 });
-    scene.environment = environment.texture;
-    room.dispose();
-    scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+    // Weak devices skip the prefiltered environment; lights alone keep the form readable.
+    let pmrem = null;
+    let environment = null;
+    if (budget.environment) {
+      pmrem = new THREE.PMREMGenerator(renderer);
+      const room = new RoomEnvironment();
+      environment = pmrem.fromScene(room, 0.04, 0.1, 100, { size: 128 });
+      scene.environment = environment.texture;
+      room.dispose();
+    }
+    scene.add(new THREE.AmbientLight(0xffffff, budget.environment ? 1.6 : 2.4));
     const light = new THREE.DirectionalLight(0xffffff, 4);
     light.position.set(3, 5, 6);
     scene.add(light);
@@ -72,7 +80,7 @@ export default function FrontierScene({ active, motionEnabled }) {
     }
     const geometry = new THREE.SphereGeometry(1, 10, 8);
     const material = new THREE.MeshStandardMaterial({
-      color: 0x3b3b3b,
+      color: 0xc4c4c4,
       metalness: 0.85,
       roughness: 0.24,
     });
@@ -88,7 +96,7 @@ export default function FrontierScene({ active, motionEnabled }) {
       new THREE.BufferAttribute(edges, 3).setUsage(THREE.DynamicDrawUsage),
     );
     const edgeMaterial = new THREE.LineBasicMaterial({
-      color: 0x555555,
+      color: 0xaaaaaa,
       transparent: true,
       opacity: 0.19,
     });
@@ -117,7 +125,6 @@ export default function FrontierScene({ active, motionEnabled }) {
     let visible = false,
       lost = false,
       dirty = true,
-      frame,
       last = 0,
       elapsed = 0,
       previousStage = -1;
@@ -134,6 +141,7 @@ export default function FrontierScene({ active, motionEnabled }) {
     resizeObserver.observe(host);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      loop.setVisible(visible);
     });
     observer.observe(host);
     const contextLost = (event) => {
@@ -153,7 +161,6 @@ export default function FrontierScene({ active, motionEnabled }) {
     );
     resize();
     const render = (time) => {
-      frame = requestAnimationFrame(render);
       const delta = Math.min((time - last) / 1000 || 0, 0.05);
       last = time;
       const current = state.current;
@@ -220,9 +227,9 @@ export default function FrontierScene({ active, motionEnabled }) {
       renderer.render(scene, camera);
       dirty = false;
     };
-    frame = requestAnimationFrame(render);
+    const loop = createRenderLoop(render, { maxFps: budget.maxFps });
     return () => {
-      cancelAnimationFrame(frame);
+      loop.dispose();
       observer.disconnect();
       resizeObserver.disconnect();
       host.removeEventListener("pointermove", move);
@@ -240,17 +247,13 @@ export default function FrontierScene({ active, motionEnabled }) {
         guideGeometry,
         guideMaterial,
         environment,
-      ].forEach((resource) => resource.dispose());
-      pmrem.dispose();
+      ].forEach((resource) => resource?.dispose());
+      pmrem?.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();
       delete host.dataset.ready;
     };
   }, []);
-  return (
-    <div className="frontier-canvas" ref={hostRef} aria-hidden="true">
-      <div className="frontier-fallback" />
-    </div>
-  );
+  return <div className="frontier-canvas" ref={hostRef} aria-hidden="true" />;
 }

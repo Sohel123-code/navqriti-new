@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Download, X } from "lucide-react";
 import { enquiryTypes } from "../../data/organisation";
-import CursorDotTrail from "../ui/CursorDotTrail";
 import { contactEmail } from "../../data/contact";
 
-export default function ContactForm({ open, onClose, motionEnabled, dark = false, initialInterest = "General enquiry" }) {
+export default function ContactForm({ open, onClose, dark = false, initialInterest = "General enquiry" }) {
   const ref = useRef(null);
   const [complete, setComplete] = useState(false);
   useEffect(() => {
@@ -44,7 +43,6 @@ export default function ContactForm({ open, onClose, motionEnabled, dark = false
       }}
       data-lenis-prevent
     >
-      <CursorDotTrail motionEnabled={motionEnabled && open} portal={false} />
       <div className="contact-dialog-inner">
         <div className="contact-dialog-top">
           <span className="eyebrow">LET’S CREATE WHAT COMES NEXT</span>
@@ -88,7 +86,7 @@ export default function ContactForm({ open, onClose, motionEnabled, dark = false
             </button>
           </div>
         ) : (
-          <form onSubmit={submit} data-cursor-trail="hide">
+          <form onSubmit={submit}>
             <div className="form-grid">
               <label>
                 Your name <span>*</span>

@@ -96,10 +96,10 @@ export default function AIParticleHero({ motionEnabled }) {
       scene.current = null;
     };
   }, [sceneReady]);
-  return <div ref={host} className={`ai-orb ${ready ? "is-ready" : ""}`} aria-hidden="true">
+  return <div ref={host} className={`ai-orb ${ready && sceneReady ? "is-ready" : ""}`} aria-hidden="true">
     <picture>
-      <source media="(max-width: 767px)" srcSet="/images/ai/orb-poster-mobile.png" />
-      <img src="/images/ai/orb-poster.png" alt="" className="ai-orb-poster" fetchPriority="high" decoding="async" />
+      <source media="(max-width: 767px)" srcSet="/images/ai/orb-poster-mobile.webp" />
+      <img src="/images/ai/orb-poster.webp" alt="" className="ai-orb-poster" fetchPriority="high" decoding="async" />
     </picture>
     <div className="ai-orb-mount" ref={mount} />
   </div>;

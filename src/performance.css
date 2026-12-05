@@ -1,0 +1,61 @@
+/* Cross-route performance and fallback behaviour. Layout never depends on it. */
+
+/* Battery: decorative CSS motion stops while the tab is hidden or a section is
+   offscreen. JS scenes carry the same rules through utils/renderLoop.js. */
+html[data-page-hidden] *,
+html[data-page-hidden] *::before,
+html[data-page-hidden] *::after,
+[data-in-view="false"] *,
+[data-in-view="false"] *::before,
+[data-in-view="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* WebGL unavailable: keep the poster / vector artwork and drop empty layers. */
+html[data-webgl="none"] .hero-canvas,
+html[data-webgl="none"] .hero-particles,
+html[data-webgl="none"] .capability-ribbon-webgl,
+html[data-webgl="none"] .quantum-field canvas,
+html[data-webgl="none"] .frontier-canvas canvas,
+html[data-webgl="none"] .showcase-webgl canvas,
+html[data-webgl="none"] .nq-liquid canvas {
+  display: none !important;
+}
+html[data-webgl="none"] .hero-visual .hero-scene-poster {
+  opacity: 1 !important;
+}
+
+/* Low-end devices: same composition, cheaper paint. */
+html[data-low-end] :is(.navbar, .mobile-menu-top, .contact-dialog-top) {
+  backdrop-filter: none !important;
+}
+html[data-low-end] :is(.frontier-frame, .quantum-lab-stage, .ai-solution-art) {
+  box-shadow: none;
+}
+
+/* Reduced motion keeps the static artwork instead of the animated canvas. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-canvas,
+  .hero-particles,
+  .capability-ribbon-webgl,
+  .quantum-field canvas,
+  .nq-liquid canvas {
+    display: none !important;
+  }
+  .hero-visual .hero-scene-poster {
+    opacity: 1 !important;
+  }
+}
+
+/* Route announcements for screen readers. */
+.a11y-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

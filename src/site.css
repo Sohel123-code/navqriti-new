@@ -1,0 +1,12 @@
+/* Preserve the shared cascade for the first HTML paint and client navigation. */
+@import "./footer.css";
+@import "./module-page.css";
+@import "./navigation.css";
+@import "./page-transitions.css";
+@import "./index.css";
+@import "./cinematic.css";
+@import "./mobile.css";
+@import "./design-system.css";
+@import "./performance.css";
+@import "./home-theme.css";
+@import "./hero-layout.css";

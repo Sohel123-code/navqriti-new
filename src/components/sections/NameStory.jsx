@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import useAutoCycle from "../../hooks/useAutoCycle";
 import useSceneReady from "../../hooks/useSceneReady";
+import useEnhancedVisuals from '../../hooks/useEnhancedVisuals';
 import SceneBoundary from "../ui/SceneBoundary";
 
 const NameScene = lazy(() => import("../../three/scenes/NameScene"));
@@ -14,6 +15,7 @@ const meanings = [
 
 export default function NameStory({ motionEnabled }) {
   const ref = useRef(null);
+  const enhanced = useEnhancedVisuals();
   const sceneReady = useSceneReady(ref);
   const [formed, setFormed] = useState(false);
   const [sceneFailed, setSceneFailed] = useState(false);
@@ -25,29 +27,10 @@ export default function NameStory({ motionEnabled }) {
   const { active, setActive, paused, toggle } = useAutoCycle(
     ref,
     4,
-    motionEnabled && formed,
+    motionEnabled && (formed || !enhanced),
     4000,
   );
-  const fallback =
-    !motionEnabled || sceneFailed ? (
-      <span className="identity-fallback">{meanings[active][0]}</span>
-    ) : (
-      <div
-        className={`identity-particle-preview ${paused ? "is-paused" : ""}`}
-        aria-hidden="true"
-      >
-        {Array.from({ length: 36 }, (_, index) => (
-          <i
-            key={index}
-            style={{
-              left: `${10 + ((index * 37) % 80)}%`,
-              top: `${18 + ((index * 23) % 60)}%`,
-              animationDelay: `${-(index % 9) * 0.3}s`,
-            }}
-          />
-        ))}
-      </div>
-    );
+  const fallback = <span className="identity-fallback">{meanings[active][0]}</span>;
   return (
     <div
       className="identity-story"

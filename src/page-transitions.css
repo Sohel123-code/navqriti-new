@@ -12,7 +12,7 @@
 
 /* Compositor-only cover/reveal, shared by every route including Home. */
 .route-transition { position: fixed; inset: 0; z-index: 11000; display: grid; place-items: center; background: #050505; color: #f4f4f1; opacity: 0; will-change: opacity; pointer-events: auto; }
-.route-transition--home { background: #f7f7f5; color: #191919; }
+.route-transition--home { background: #050505; color: #f7f7f5; }
 .route-transition-mark { font-size: 24px; font-weight: 600; letter-spacing: -.04em; }
 .route-transition-mark > span { font: 10px var(--mono); letter-spacing: .02em; opacity: .65; }
 html[data-route-changing] .detail-entrance, html[data-route-changing] .detail-entrance .ai-orb { animation: none; }

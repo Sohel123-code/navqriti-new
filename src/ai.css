@@ -1,5 +1,5 @@
-@font-face { font-family: "NavQriti AI Inter"; src: url("/fonts/inter-ai.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
-.ai-page { --ai-muted: #a6a6a6; background: #000; color: #fff; font-family: "NavQriti AI Inter", Arial, sans-serif; font-weight: 400; }
+
+.ai-page { --ai-muted: #a6a6a6; background: #000; color: #fff; font-family: "NavQriti AI Roboto", Arial, sans-serif; font-weight: 400; }
 .ai-return { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 115px; border-bottom: 1px solid #222; }
 .ai-top-link { width: 46px; height: 46px; border: 1px solid #ffffff28; border-radius: 50%; display: grid; place-items: center; color: #ccc; transition: background .3s,color .3s; }
 .ai-top-link:hover { background: white; color: #111; }
@@ -46,10 +46,13 @@
 .ai-hero-side .ai-actions { justify-content: flex-end; white-space: nowrap; }
 .ai-motion-control { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; color: #aaa; font-size: 9px; letter-spacing: .08em; padding: 10px; }
 .ai-challenges { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
-.ai-challenges img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
-.ai-challenges h3 { margin-top: 20px; display: flex; align-items: center; gap: 10px; font-size: 18px; }
-.ai-challenges h3 span { display: grid; place-items: center; width: 34px; height: 34px; background: #151515; border-radius: 7px; flex-shrink: 0; }
-.ai-approach-copy { margin-top: 14px; font-size: 14px; line-height: 1.6; }
+.ai-approach-art { width: 100%; aspect-ratio: 1; }
+.ai-approach-art img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.ai-challenges > * { min-width: 0; }
+#root .app .ai-challenges h3 { margin: 20px 0 0; display: flex; align-items: center; gap: 12px; font-size: 20px; line-height: 1.4; }
+.ai-challenges .ai-approach-icon { display: grid; place-items: center; width: 34px; height: 34px; background: #151515; border-radius: 7px; flex: 0 0 34px; }
+.ai-challenges h3 > .text-reveal { min-width: 0; }
+#root .app .ai-approach-copy { margin: 12px 0 0; font-size: 16px; line-height: 1.6; }
 .ai-closing .ai-kicker { margin-bottom: 24px; }
 .ai-closing .ai-audience-copy { max-width: 630px; margin: 0 auto 20px; padding-inline: 20px; line-height: 1.6; }
 .ai-support-grid, .ai-audience-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
@@ -152,8 +155,8 @@
  .ai-heading { margin-bottom: 35px; max-width: 550px; }
  .ai-description { font-size: 15px; line-height: 1.5; }
  .ai-challenges { grid-template-columns: 1fr; gap: 34px; max-width: 440px; margin: auto; }
- .ai-challenges img { aspect-ratio: 1.15; }
- .ai-challenges h3 { font-size: 20px; margin-top: 15px; }
+ .ai-approach-art { aspect-ratio: 1.15; }
+ #root .app .ai-challenges h3 { font-size: 18px; margin-top: 15px; }
  .ai-solution { grid-template-columns: 1fr; gap: 40px; }
  .ai-solution .ai-pill { margin-top: 30px; }
  .ai-solution-art { min-height: 380px; }

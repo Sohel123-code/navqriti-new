@@ -3,21 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f7f5" />
-    <style>html[data-detail-page],html[data-detail-page] body{background:#050505}</style>
+    <link rel="preload" href="/fonts/roboto-ui-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/site.css" />
+    <meta name="theme-color" content="#050505" />
+    <style>html,body{background:#050505;color:#f7f7f5;color-scheme:dark}</style>
     <script>
       if (location.pathname !== "/") {
         document.documentElement.dataset.detailPage = "true";
-        const font = document.createElement("link");
-        font.rel = "preload"; font.as = "font"; font.type = "font/woff2";
-        font.href = "/fonts/inter-ai.woff2"; font.crossOrigin = "anonymous";
-        document.head.appendChild(font);
-        if (/^\/(ai|artificial-intelligence)\/?$/.test(location.pathname)) {
-          const poster = document.createElement("link");
-          poster.rel = "preload"; poster.as = "image";
-          poster.href = window.innerWidth < 768 ? "/images/ai/orb-poster-mobile.png" : "/images/ai/orb-poster.png";
-          document.head.appendChild(poster);
-        }
       }
     </script>
     <meta

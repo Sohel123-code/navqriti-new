@@ -3,6 +3,8 @@ import * as THREE from "three";
 import { createDotGrid } from "../objects/Grid";
 import vertexShader from "../shaders/vertex.glsl?raw";
 import fragmentShader from "../shaders/fragment.glsl?raw";
+import { getSceneBudget } from "../../utils/deviceProfile";
+import createRenderLoop from "../../utils/renderLoop";
 
 export default function ParticleScene({ heroRef, motionEnabled }) {
   const hostRef = useRef(null);
@@ -16,6 +18,7 @@ export default function ParticleScene({ heroRef, motionEnabled }) {
   useEffect(() => {
     const host = hostRef.current;
     const hero = heroRef.current;
+    const budget = getSceneBudget();
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
@@ -26,7 +29,7 @@ export default function ParticleScene({ heroRef, motionEnabled }) {
     } catch {
       return;
     }
-    const pixelRatio = Math.min(window.devicePixelRatio, 1.5);
+    const pixelRatio = Math.min(window.devicePixelRatio, budget.dpr);
     renderer.setPixelRatio(pixelRatio);
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.setAttribute("aria-hidden", "true");
@@ -58,7 +61,6 @@ export default function ParticleScene({ heroRef, motionEnabled }) {
     let clientPoint = null;
     const ripple = { x: 0, y: 0, age: 2 };
     let grid;
-    let frame;
     let visible = true;
     let pageVisible = !document.hidden;
     let lost = false;
@@ -146,6 +148,7 @@ export default function ParticleScene({ heroRef, motionEnabled }) {
     resizeObserver.observe(host);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      loop.setVisible(visible);
     });
     observer.observe(hero);
     hero.addEventListener("pointermove", move, { passive: true });
@@ -163,7 +166,6 @@ export default function ParticleScene({ heroRef, motionEnabled }) {
     resize();
 
     function render(time) {
-      frame = requestAnimationFrame(render);
       const delta = Math.min((time - lastTime) / 1000 || 0, 0.033);
       lastTime = time;
       if (!visible || !pageVisible || lost || !grid) return;
@@ -188,10 +190,10 @@ export default function ParticleScene({ heroRef, motionEnabled }) {
       dirty = false;
       redrawRef.current = false;
     }
-    frame = requestAnimationFrame(render);
+    const loop = createRenderLoop(render, { maxFps: budget.maxFps });
 
     return () => {
-      cancelAnimationFrame(frame);
+      loop.dispose();
       resizeObserver.disconnect();
       observer.disconnect();
       hero.removeEventListener("pointermove", move);

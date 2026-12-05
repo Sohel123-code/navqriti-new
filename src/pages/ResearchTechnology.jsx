@@ -5,6 +5,8 @@ import ScrollReveal from "../components/ui/ScrollReveal";
 import { Pause, Play, Plus } from "lucide-react";
 import SceneBoundary from "../components/ui/SceneBoundary";
 import useSceneReady from "../hooks/useSceneReady";
+import QuantumFieldFallback from "../components/ui/QuantumFieldFallback";
+import FrontierIllustration from "../components/ui/FrontierIllustration";
 import { researchPrinciples, researchCollaboration } from "../data/researchContent";
 import ResearchDomainTicker from "../components/ui/ResearchDomainTicker";
 import ResearchProcess from "../components/ui/ResearchProcess";
@@ -21,6 +23,8 @@ export default function ResearchTechnology({ motionEnabled, toggleMotion }) {
   const [mode, setMode] = useState(0);
   const [phase, setPhase] = useState(90);
   const fieldRef = useRef(null);
+  const heroRef = useRef(null);
+  const heroReady = useSceneReady(heroRef, 700);
   const fieldReady = useSceneReady(fieldRef, 100);
   useEffect(() => {
     const title = document.title;
@@ -35,10 +39,11 @@ export default function ResearchTechnology({ motionEnabled, toggleMotion }) {
   }, []);
   return <div className={`quantum-page ${motionEnabled ? "" : "quantum-still"}`}>
     <main id="research-main">
-      <section className="quantum-hero" aria-labelledby="quantum-title">
-        <SceneBoundary><Suspense fallback={null}><QuantumLiquidHero motionEnabled={motionEnabled} /></Suspense></SceneBoundary>
+      <section ref={heroRef} className="quantum-hero" aria-labelledby="quantum-title">
+        {heroReady && <SceneBoundary><Suspense fallback={null}><QuantumLiquidHero motionEnabled={motionEnabled} /></Suspense></SceneBoundary>}
         <div className="quantum-hero-shade" />
         <div className="quantum-hero-top quantum-wrap" data-reveal><span>NAVQRITI / RESEARCH & TECHNOLOGY</span><span>RESEARCH WITHOUT BARRIERS</span></div>
+        <FrontierIllustration subject="orbital" className="research-hero-orbits" />
         <Reveal className="quantum-hero-copy quantum-wrap" motionEnabled={motionEnabled}>
           <p className="quantum-eyebrow">ADVANCING INTELLIGENCE. ENGINEERING INNOVATION.</p>
           <h1 id="quantum-title"><ScrollRevealText>Creating what<br />comes <em>next.</em></ScrollRevealText></h1>
@@ -48,11 +53,11 @@ export default function ResearchTechnology({ motionEnabled, toggleMotion }) {
       </section>
 
       <section className="quantum-lab quantum-wrap" id="quantum-lab" aria-labelledby="quantum-lab-title" ref={fieldRef}>
-        <Reveal motionEnabled={motionEnabled} className="quantum-section-top"><p className="quantum-eyebrow">01 / OUR RESEARCH DOMAINS</p><h2 id="quantum-lab-title"><ScrollRevealText>Four fields.<br /><span>Real possibilities.</span></ScrollRevealText></h2><p><ScrollRevealText>Select a domain to explore.</ScrollRevealText></p></Reveal>
+        <Reveal motionEnabled={motionEnabled} className="research-domains-heading"><p className="quantum-eyebrow">01 / OUR RESEARCH DOMAINS</p><h2 id="quantum-lab-title"><ScrollRevealText>Four connected research fields.</ScrollRevealText></h2><p>Select a field to see what we explore and build.</p></Reveal>
         <Reveal motionEnabled={motionEnabled}><ResearchDomainTicker motionEnabled={motionEnabled} /></Reveal>
         <div className="quantum-lab-stage" data-reveal>
           <div className="quantum-lab-label"><span><i /> LIVE EXPLORATION</span><span>{mode === 0 ? "01 / INTERFERENCE" : "02 / ORBITAL"}</span></div>
-          <div className="quantum-field-fallback" aria-hidden="true"><i /><i /><i /></div>
+          <QuantumFieldFallback mode={mode} phase={phase} />
           {fieldReady && <SceneBoundary><Suspense fallback={null}><QuantumField motionEnabled={motionEnabled} mode={mode} phase={phase} /></Suspense></SceneBoundary>}
           <div className="quantum-field-caption"><span>{mode === 0 ? "Two waves. One evolving field." : "A cloud of possibility."}</span><small>Illustrative visualization, not a quantum simulation.</small></div>
         </div>

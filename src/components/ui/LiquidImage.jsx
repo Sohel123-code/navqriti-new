@@ -5,6 +5,8 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import useSceneReady from "../../hooks/useSceneReady";
 import { liquidFragment } from "../../three/shaders/liquid";
+import { getSceneBudget } from "../../utils/deviceProfile";
+import createRenderLoop from "../../utils/renderLoop";
 
 export default function LiquidImage({
   src,
@@ -18,6 +20,7 @@ export default function LiquidImage({
   useEffect(() => {
     if (!ready || !motionEnabled) return;
     const host = ref.current;
+    const budget = getSceneBudget();
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
@@ -28,7 +31,7 @@ export default function LiquidImage({
     } catch {
       return;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, budget.dpr));
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.setAttribute("aria-hidden", "true");
     host.appendChild(renderer.domElement);
@@ -59,8 +62,7 @@ export default function LiquidImage({
     });
     const geometry = new THREE.PlaneGeometry(2, 2);
     scene.add(new THREE.Mesh(geometry, material));
-    let frame,
-      loaded = false,
+    let loaded = false,
       visible = false,
       disposed = false,
       hovered = false,
@@ -104,6 +106,7 @@ export default function LiquidImage({
     image.src = src;
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      loop.setVisible(visible);
     });
     observer.observe(host);
     const sizeObserver = new ResizeObserver(resize);
@@ -132,8 +135,7 @@ export default function LiquidImage({
     host.addEventListener("pointercancel", leave);
     renderer.domElement.addEventListener("webglcontextlost", lost);
     const render = (now) => {
-      frame = requestAnimationFrame(render);
-      if (!visible || !loaded || document.hidden) return;
+      if (!visible || !loaded) return;
       uniforms.u_time.value = (now - start) / 1000;
       uniforms.u_maskRadius.value +=
         ((hovered ? 1.5 : 0) - uniforms.u_maskRadius.value) * 0.06;
@@ -142,11 +144,11 @@ export default function LiquidImage({
       renderer.render(scene, camera);
       host.dataset.ready = "true";
     };
-    frame = requestAnimationFrame(render);
+    const loop = createRenderLoop(render, { maxFps: budget.maxFps });
     return () => {
       disposed = true;
       image.onload = null;
-      cancelAnimationFrame(frame);
+      loop.dispose();
       observer.disconnect();
       sizeObserver.disconnect();
       host.removeEventListener("pointermove", move);

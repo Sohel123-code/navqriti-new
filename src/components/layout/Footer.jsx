@@ -1,8 +1,9 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import ParticleText from "../ui/ParticleText";
+import { lazy, Suspense, useRef } from 'react';
+import useSceneReady from '../../hooks/useSceneReady';
+const ParticleText = lazy(() => import('../ui/ParticleText'));
 import Container from "../ui/Container";
 import { contactEmail } from "../../data/contact";
-import "../../footer.css";
 
 const groups = [
   { title: "Explore", links: [["About Us", "/about"], ["Research & Technology", "/research-technology"], ["Artificial Intelligence", "/artificial-intelligence"]] },
@@ -12,6 +13,8 @@ const groups = [
 ];
 
 export default function Footer({ motionEnabled, dark = false }) {
+  const signature = useRef(null);
+  const ready = useSceneReady(signature);
   return (
     <footer className={`site-footer${dark ? " site-footer--dark" : ""}`}>
       <Container>
@@ -27,8 +30,8 @@ export default function Footer({ motionEnabled, dark = false }) {
             {group.title === "Connect" && <a className="site-footer-email" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowUpRight size={13} aria-hidden="true" /></a>}
           </nav>)}
         </div>
-        <div className="site-footer-signature" data-reveal>
-          <ParticleText motionEnabled={motionEnabled} color={dark ? "#f7f7f5" : "#191919"} />
+        <div className="site-footer-signature" ref={signature}>
+          {ready ? <Suspense fallback={<span className="footer-signature-label">NavQriti</span>}><ParticleText motionEnabled={motionEnabled} color={dark ? "#f7f7f5" : "#191919"} /></Suspense> : <span className="footer-signature-label">NavQriti</span>}
         </div>
         <div className="site-footer-bottom" data-reveal>
           <div><p>© {new Date().getFullYear()} NavQriti. All rights reserved.</p><p>A unit of Nyeras Edu-Tech and Innovations Private Limited.</p></div>

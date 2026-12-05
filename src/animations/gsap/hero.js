@@ -6,10 +6,14 @@ export function animateHero(scope) {
   const play = () => {
     animations.forEach((animation) => animation.cancel());
     animations.length = 0;
+    // The phone poster is the finished artwork and is already painted by HTML.
+    // Animate its controls without hiding and repainting the entire picture.
+    const compact = window.matchMedia("(max-width: 900px), (hover: none), (pointer: coarse)").matches ||
+      document.documentElement.hasAttribute("data-mobile-device");
     const groups = [
       ["[data-hero-line]", 24, 600, 45],
       ["[data-hero-fade]", 12, 500, 30],
-      ["[data-hero-visual]", 14, 650, 0],
+      [compact ? ".visual-controls" : "[data-hero-visual]", 14, 650, 0],
     ];
     groups.forEach(([selector, distance, duration, stagger]) => {
       scope.querySelectorAll(selector).forEach((element, index) => {

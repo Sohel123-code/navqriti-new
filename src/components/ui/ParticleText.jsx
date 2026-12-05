@@ -30,7 +30,7 @@ export default function ParticleText({ text = "NavQriti", motionEnabled, color =
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const size = width / (text.length * 0.56);
-      ctx.font = `600 ${size}px "Manrope Variable", Arial`;
+      ctx.font = `600 ${size}px "Roboto", Arial`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = color;
@@ -62,6 +62,7 @@ export default function ParticleText({ text = "NavQriti", motionEnabled, color =
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      sync();
     });
     observer.observe(canvas);
     const resize = new ResizeObserver(sample);
@@ -73,8 +74,8 @@ export default function ParticleText({ text = "NavQriti", motionEnabled, color =
     canvas.addEventListener("pointerleave", leave);
     canvas.addEventListener("pointerup", leave);
     const animate = () => {
-      frame = requestAnimationFrame(animate);
       if (!visible || document.hidden) return;
+      frame = requestAnimationFrame(animate);
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = color;
       for (const particle of particles) {
@@ -104,11 +105,16 @@ export default function ParticleText({ text = "NavQriti", motionEnabled, color =
         ctx.fill();
       }
     };
-    frame = requestAnimationFrame(animate);
+    function sync() {
+      cancelAnimationFrame(frame);
+      if (visible && !document.hidden) frame = requestAnimationFrame(animate);
+    }
+    document.addEventListener('visibilitychange', sync);
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
       resize.disconnect();
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerleave", leave);

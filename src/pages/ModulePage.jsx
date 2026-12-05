@@ -1,7 +1,6 @@
 import ScrollRevealText from "../components/ui/ScrollRevealText";
 import { ArrowUpRight } from "lucide-react";
 import { contactEmail } from "../data/contact";
-import "../module-page.css";
 
 export default function ModulePage({ route }) {
   const isLegal = route?.kind === "legal";

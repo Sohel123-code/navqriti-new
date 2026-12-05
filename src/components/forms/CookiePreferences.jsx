@@ -1,8 +1,17 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { readPrivacyPreferences, savePrivacyPreferences } from "../../data/privacyPreferences";
 
+const storedFunctional = () => readPrivacyPreferences().functional;
+const defaultFunctional = () => false;
+const subscribeToStorage = notify => {
+  window.addEventListener("storage", notify);
+  return () => window.removeEventListener("storage", notify);
+};
+
 export default function CookiePreferences() {
-  const [functional, setFunctional] = useState(() => readPrivacyPreferences().functional);
+  const savedFunctional = useSyncExternalStore(subscribeToStorage, storedFunctional, defaultFunctional);
+  const [draft, setFunctional] = useState(null);
+  const functional = draft ?? savedFunctional;
   const [message, setMessage] = useState("");
   const save = value => {
     setFunctional(value);

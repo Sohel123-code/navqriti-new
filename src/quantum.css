@@ -1,9 +1,22 @@
-@font-face{font-family:"NavQriti Quantum";src:url('/fonts/inter-ai.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
-.quantum-page{background:#050505;color:#f4f4f1;font-family:"NavQriti Quantum",Manrope,sans-serif;overflow:clip;--q-dim:#9d9d9a}
+
+.quantum-page{background:#050505;color:#f4f4f1;font-family:"NavQriti Quantum",Roboto,sans-serif;overflow:clip;--q-dim:#9d9d9a}
 .quantum-page a:focus-visible,.quantum-page button:focus-visible,.quantum-page input:focus-visible{outline:2px solid #fff;outline-offset:6px}
 .quantum-wrap{width:min(1320px,calc(100% - 100px));margin-inline:auto}
 .quantum-page h1,.quantum-page h2,.quantum-page h3{font-weight:450;letter-spacing:-.055em}.quantum-page h2{font-size:clamp(38px,4.5vw,66px);line-height:1.06}.quantum-page h2 span{color:var(--q-dim)}
 .quantum-eyebrow{font:10px/1.5 var(--mono);letter-spacing:.1em}
+.research-hero-orbits { display: none; }
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  .research-hero-orbits { display: block; }
+}
+html[data-mobile-device] .research-hero-orbits { display: block; }
+.research-hero-orbits {
+  width: min(76%, 340px);
+  height: clamp(88px, 22svh, 190px);
+  margin: auto;
+  flex: none;
+  color: #b4b1cc;
+  pointer-events: none;
+}
 .quantum-skip{position:fixed;left:20px;top:12px;z-index:100;background:white;color:black;padding:12px;transform:translateY(-150%)}.quantum-skip:focus{transform:none}
 .quantum-hero{min-height:760px;height:100svh;max-height:1080px;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;background:#0a0a0a}
 .quantum-liquid{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 75% 45%,#555 0,transparent 55%),#090909;overflow:hidden}
@@ -11,7 +24,7 @@
 .quantum-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000d,transparent 85%),linear-gradient(0deg,#050505,transparent 40%,#0007)}
 .quantum-hero-top,.quantum-hero-foot{display:flex;justify-content:space-between;align-items:center;font:9px/1.5 var(--mono);letter-spacing:.1em}
 .quantum-hero-top{padding-top:35px;color:#d1d1cf}.quantum-hero-foot{padding-bottom:100px;color:#adadab}.quantum-hero-foot button{display:flex;align-items:center;gap:8px;padding:12px;color:#e0e0dd;font:inherit}
-.quantum-hero-copy{padding-block:90px 70px}.quantum-hero-copy>.quantum-eyebrow{margin-bottom:30px}.quantum-page h1{font-size:clamp(66px,8.3vw,128px);line-height:.99;letter-spacing:-.065em}.quantum-page h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}
+.quantum-hero-copy{padding-block:90px 70px}.quantum-hero-copy>.quantum-eyebrow{margin-bottom:30px}.quantum-page h1{font-size:clamp(66px,8.3vw,128px);line-height:.99;letter-spacing:-.065em}.quantum-page h1 em{font-family:Roboto,serif;font-weight:400;letter-spacing:-.07em}
 .quantum-hero-bottom{display:flex;justify-content:space-between;align-items:end;margin-top:50px}.quantum-hero-bottom p{font-size:15px;line-height:1.7;color:#cececa}
 .quantum-round-link{display:flex;align-items:center;gap:30px;font:10px var(--mono)}.quantum-round-link svg{width:58px;height:58px;padding:18px;border:1px solid #ffffff60;border-radius:50%;transition:background .3s,transform .3s}.quantum-round-link:hover svg{background:#ffffff20;transform:translateY(5px)}
 .quantum-lab{padding-top:110px;scroll-margin-top:35px}.quantum-section-top{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:30px;align-items:start;margin-bottom:40px}.quantum-section-top>p:last-child{align-self:end;font-size:13px;line-height:1.8;color:var(--q-dim)}

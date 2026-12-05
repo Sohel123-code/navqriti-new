@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import { navigation } from "../../data/navigation";
 
-export default function MobileMenu({ open, onClose, showPartnerLink = true, dark = false }) {
+export default function MobileMenu({ pathname, open, onClose, showPartnerLink = true, dark = false }) {
   const ref = useRef(null);
   useEffect(() => {
     if (open && !ref.current.open) {
@@ -51,7 +51,7 @@ export default function MobileMenu({ open, onClose, showPartnerLink = true, dark
         </button>
       </div>
       <nav>
-        {navigation.map((item, index) => item.children ? <details className="mobile-nav-group" key={item.label} open={item.children.some(link => window.location.pathname === link.href || window.location.pathname.startsWith(`${link.href}/`))}><summary><span className="mono">0{index + 1}</span>{item.label}<span aria-hidden="true">+</span></summary><div>{item.children.map(link => <a href={link.href} key={link.href} onClick={navigate} aria-current={window.location.pathname === link.href ? "page" : undefined}>{link.label}<ArrowUpRight size={17} /></a>)}</div></details> : (
+        {navigation.map((item, index) => item.children ? <details className="mobile-nav-group" key={item.label} open={item.children.some(link => pathname === link.href || pathname.startsWith(`${link.href}/`))}><summary><span className="mono">0{index + 1}</span>{item.label}<span aria-hidden="true">+</span></summary><div>{item.children.map(link => <a href={link.href} key={link.href} onClick={navigate} aria-current={pathname === link.href ? "page" : undefined}>{link.label}<ArrowUpRight size={17} /></a>)}</div></details> : (
           <a key={item.href} href={item.href} onClick={navigate}>
             <span className="mono">0{index + 1}</span>
             {item.label}

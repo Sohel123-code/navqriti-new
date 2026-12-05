@@ -7,6 +7,7 @@ import { technologies } from "../../data/solutions";
 import useAutoCycle from "../../hooks/useAutoCycle";
 import useSceneReady from "../../hooks/useSceneReady";
 import SceneBoundary from "../ui/SceneBoundary";
+import FrontierIllustration from "../ui/FrontierIllustration";
 
 const FrontierScene = lazy(() => import("../../three/scenes/FrontierScene"));
 const labels = ["Intelligence", "Quantum", "Intelligent systems"];
@@ -28,7 +29,7 @@ export default function Technology({ motionEnabled }) {
       data-scroll-scene
     >
       <Container>
-        <SectionHeading number="02">OUR TECHNOLOGY FRONTIERS</SectionHeading>
+        <SectionHeading number="01">OUR TECHNOLOGY FRONTIERS</SectionHeading>
         <div className="section-intro frontier-heading" data-reveal data-parallax="frontier-title">
           <h2><ScrollRevealText>
             Frontier thinking.
@@ -52,17 +53,16 @@ export default function Technology({ motionEnabled }) {
             <span>FORM / {technology.number}</span>
           </div>
           <div className="frontier-visual">
-            {sceneReady ? (
-              <SceneBoundary fallback={<div className="frontier-fallback" />}>
-                <Suspense fallback={<div className="frontier-fallback" />}>
+            <FrontierIllustration subject={technology.art} className="frontier-illustration" />
+            {sceneReady && (
+              <SceneBoundary>
+                <Suspense fallback={null}>
                   <FrontierScene
                     active={active}
                     motionEnabled={motionEnabled && !paused}
                   />
                 </Suspense>
               </SceneBoundary>
-            ) : (
-              <div className="frontier-fallback" />
             )}
             <span className="frontier-axis mono">RESEARCH ↔ POSSIBILITY</span>
           </div>
