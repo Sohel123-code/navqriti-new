@@ -1,5 +1,11 @@
 # Performance and validation
 
+## Portrait tablet and mobile footer, 6 December 2026
+
+At 786 × 1024, the homepage hero measured 404 px high after switching to content sizing, down from 935 px. The first heading moved from 320 px to 69 px below the hero's top. A tablet with a 2× display requests one 800 px orbit image (28,624 bytes), down from the 1,122 px original (37,818 bytes). The preload and picture share the same candidate list. Below the hero, three React Suspense boundaries allow selective hydration while keeping the section content in the initial HTML.
+
+Two cold Lighthouse runs on the local production preview scored 99 on the default mobile profile and 98–99 at 786 × 1024 with 2× density and mobile throttling. Phone blocking time was 10–30 ms and tablet blocking time was 23–110 ms. LCP was 1.99–2.03 s on phones and 2.15 s on the tablet, with zero layout shift in every run. Before the change, phone blocking measured 0–37 ms and tablet blocking measured 11–105 ms. These samples establish the artwork byte saving and layout improvement. They do not establish a consistent blocking-time reduction or reproduce the reported 880 ms. Raw reports are in `performance-results/portrait-before-*.json` and `portrait-after-*.json`.
+
 ## Mobile homepage follow-up
 
 On 5 December 2026, the homepage orbit poster was the largest painted element in all six comparison runs. The production HTML now lists the blocking styles before the hydration modules and assigns lower fetch priority to those modules. They still execute as soon as available. The phone hero animates its controls while the poster stays visible through hydration. Mobile viewport changes update the dialog sizing variables only while a dialog has locked the page.

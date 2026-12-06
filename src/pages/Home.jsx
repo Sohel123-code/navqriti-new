@@ -3,7 +3,7 @@ import About from "../components/sections/About";
 import StorySlides from "../components/sections/StorySlides";
 import Technology from "../components/sections/Technology";
 import Industries from "../components/sections/Industries";
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, Suspense, useEffect, useState } from "react";
 import useMediaQuery from "../hooks/useMediaQuery";
 
 export default function Home({ motionEnabled, toggleMotion, initialContent = false }) {
@@ -25,10 +25,11 @@ export default function Home({ motionEnabled, toggleMotion, initialContent = fal
         motionEnabled={motionEnabled}
         toggleMotion={toggleMotion}
       />
-      {(!mobile || contentReady) && <><Technology motionEnabled={motionEnabled} />
-      <About motionEnabled={motionEnabled} />
-      <StorySlides motionEnabled={motionEnabled} />
-      <Industries /></>}
+      {(!mobile || contentReady) && <>
+        <Suspense fallback={null}><Technology motionEnabled={motionEnabled} /></Suspense>
+        <Suspense fallback={null}><About motionEnabled={motionEnabled} /></Suspense>
+        <Suspense fallback={null}><StorySlides motionEnabled={motionEnabled} /><Industries /></Suspense>
+      </>}
     </main>
   );
 }

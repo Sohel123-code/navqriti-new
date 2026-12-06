@@ -32,3 +32,14 @@
   .app { --nav-height: 73px; }
   #root .app .hero-visual { height: clamp(220px, 35svh, 300px); }
 }
+
+/* Let the side-by-side tablet composition set its own height in portrait. */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  #root .app--home .hero,
+  #root .app--home .hero > .container { min-height: 0; }
+  #root .app--home .hero-main { flex: none; padding-block: 24px 16px; }
+  #root .app--home .hero-visual { height: clamp(300px, 39vw, 380px); }
+  #root .app--home :is(.hero-scene-poster, .hero-canvas) { inset: 0 0 108px; }
+  #root .app--home .orbital-guide { bottom: 116px; }
+  #root .app--home .hero-bottom { min-height: 56px; padding-block: 6px; }
+}

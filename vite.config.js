@@ -2,7 +2,7 @@ import { createServer, defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import compression from "compression";
 import { routes, routeAliases } from "./src/data/routes.js";
-import { homePosterSizes, homePosterSrcSet } from "./src/data/homePoster.js";
+import { homePosterSizes, homePosterSrcSet, tabletPosterMedia, tabletPosterSizes, tabletPosterSrcSet } from "./src/data/homePoster.js";
 
 // Preload only the requested route and its static dependencies. Optional GPU
 // scenes and other routes stay lazy; the browser can fetch critical files before
@@ -61,7 +61,15 @@ function hintHeroImage(html, route) {
   if (poster) {
     const responsive = route.kind === "home" ? ` imagesrcset="${homePosterSrcSet}" imagesizes="${homePosterSizes}"` : "";
     links.push(`<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/${poster[0]}-mobile.webp"${responsive} media="(max-width: ${poster[1]}px)">`);
-    links.push(`<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/${poster[0]}.webp" media="(min-width: ${poster[1] + 1}px)">`);
+    // The wider picture uses the same source on landscape and large screens.
+    // Describe the tablet candidates on that preload to avoid a second download.
+    if (route.kind === "home") {
+      links.push(`<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${tabletPosterSrcSet}" imagesizes="${tabletPosterSizes}" media="${tabletPosterMedia}">`);
+    }
+    const wideMedia = route.kind === "home"
+      ? "(min-width: 651px) and (max-width: 767px), (min-width: 651px) and (orientation: landscape), (min-width: 1025px)"
+      : `(min-width: ${poster[1] + 1}px)`;
+    links.push(`<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/${poster[0]}.webp" media="${wideMedia}">`);
   }
   return links.length ? html.replace(/<meta name="viewport"[^>]*>/, tag => tag + "\n" + links.join("\n")) : html;
 }

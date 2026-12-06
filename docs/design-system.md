@@ -24,7 +24,7 @@ python -m fontTools.subset public/fonts/roboto-latin-wght-normal.woff2 --output-
 | Eyebrows and metadata | `--type-label` | 12 px | 400 / 1.6 |
 | Form fields | fixed accessibility baseline | 16 px | 400 / 1.5 |
 | Navbar wordmark | branding exception | 28 px; phones 23–25 px | 750 / 1.2 |
-| Footer signature | decorative branding exception | 48 px; phones 36 px | 600 |
+| Footer signature | decorative branding exception | 48 px desktop, 28 px phone | 600 |
 
 Headings use modest negative tracking; body copy does not use tight display tracking. Italic serif treatments were removed. Small metadata and logos are intentional role-based exceptions, not alternative fonts. `--mono` and `--font-mono` now alias Roboto; avoid introducing a separate monospace download. Native browser controls also inherit the family. SVG illustrations and text baked into the existing company video are assets, not live website typography.
 
@@ -62,8 +62,8 @@ Footer variables (`--footer-bg`, `--footer-ink`, `--footer-muted`, `--footer-rul
 - Heading-to-content spacing: 32 px desktop / 24 px phone. Standard card gaps are 16–24 px.
 - Hero text has no horizontal parallax and no negative margins. Home artwork occupies its own column; phones stack copy, artwork and controls in normal document order.
 - Main hero and content heights follow content on mobile. No full-height scroll runway is required to read a section.
-- Page heroes fill at least the visible screen below the sticky navbar (`100svh - --nav-height`). `Navbar` measures its real height with a ResizeObserver; `hero-layout.css` applies the shared rule to Home, AI, Research, offerings, Contact and legal introductions. Hero content is vertically balanced; long copy, zoom and short screens can grow beyond that minimum without clipping. Subsequent sections begin after the hero.
-- Footer signature is a right-aligned 240 × 72 px slot (180 × 60 px on phones), not a full-width section.
+- Most page heroes fill the visible screen below the sticky navbar. On Home at 768–1024 px in portrait, the two-column composition sizes to its content with 24 px above the row and 16 px below. Artwork reserves a separate area above the phase controls. Both rules live in `hero-layout.css` and allow larger text to expand the section.
+- The footer starts with Explore, Offerings, Connect and Legal. On phones the groups form two columns with a 14 px row gap and links at least 44 px tall. The right-aligned signature occupies 240 × 72 px on desktop and 140 × 38 px on phones.
 - Semantic headings are allowed to wrap; grids use `minmax(0, 1fr)`. Do not fix text-card heights or suppress overflow to conceal a broken layout.
 - Card disclosures preserve their title and button; expanded content stays in document flow.
 

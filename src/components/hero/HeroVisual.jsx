@@ -3,7 +3,7 @@ import { Pause, Play } from "lucide-react";
 import useMousePosition from "../../hooks/useMousePosition";
 import useSceneReady from "../../hooks/useSceneReady";
 import SceneBoundary from "../ui/SceneBoundary";
-import { homePosterSizes, homePosterSrcSet } from "../../data/homePoster";
+import { homePosterSizes, homePosterSrcSet, tabletPosterMedia, tabletPosterSizes, tabletPosterSrcSet } from "../../data/homePoster";
 const HeroScene = lazy(() => import("../../three/scenes/HeroScene"));
 const phases = [
   { title: "Discover", detail: "New questions. New possibilities." },
@@ -60,6 +60,7 @@ export default function HeroVisual({ heroRef, motionEnabled, toggleMotion }) {
       </div>
       <div className="orbital-guide" aria-hidden="true" />
       <picture className="hero-scene-poster" aria-hidden="true">
+        <source media={tabletPosterMedia} sizes={tabletPosterSizes} srcSet={tabletPosterSrcSet} />
         <source
           media="(max-width: 650px)"
           srcSet={homePosterSrcSet}

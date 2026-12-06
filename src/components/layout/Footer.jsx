@@ -19,11 +19,6 @@ export default function Footer({ motionEnabled, dark = false }) {
     <footer className={`site-footer${dark ? " site-footer--dark" : ""}`}>
       <Container>
         <div className="site-footer-grid">
-          <div className="site-footer-intro" data-reveal>
-            <a className="site-footer-brand" href="/" aria-label="NavQriti home">NavQriti<span aria-hidden="true">↗</span></a>
-            <p>Connecting education, research and industry through AI and quantum technologies.</p>
-            <span className="site-footer-tagline">Creating what comes next.</span>
-          </div>
           {groups.map(group => <nav key={group.title} aria-label={`Footer ${group.title}`} data-reveal>
             <h2>{group.title}</h2>
             <ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>

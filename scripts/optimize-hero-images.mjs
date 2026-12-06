@@ -7,8 +7,8 @@ import { chromium } from "@playwright/test";
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const page = await browser.newPage();
-  for (const [name, width] of [["hero/navqriti-orbit"], ["hero/navqriti-orbit-mobile"], ["hero/navqriti-orbit-mobile-1x", 168], ["hero/navqriti-orbit-mobile-small", 320], ["hero/navqriti-orbit-mobile-2x", 336], ["ai/orb-poster"], ["ai/orb-poster-mobile"]]) {
-    const input = new URL(`../public/images/${name.replace(/-(small|1x|2x)$/, "")}.png`, import.meta.url);
+  for (const [name, width] of [["hero/navqriti-orbit"], ["hero/navqriti-orbit-400", 400], ["hero/navqriti-orbit-800", 800], ["hero/navqriti-orbit-mobile"], ["hero/navqriti-orbit-mobile-1x", 168], ["hero/navqriti-orbit-mobile-small", 320], ["hero/navqriti-orbit-mobile-2x", 336], ["ai/orb-poster"], ["ai/orb-poster-mobile"]]) {
+    const input = new URL(`../public/images/${name.replace(/-(small|1x|2x|400|800)$/, "")}.png`, import.meta.url);
     const original = await readFile(input);
     const encoded = await page.evaluate(async ({ data, width }) => {
       const image = new Image();

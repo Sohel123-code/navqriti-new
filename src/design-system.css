@@ -106,7 +106,6 @@ html { font-family: var(--font-sans); }
 #root .site-footer-signature .footer-particle-word > span, #root .footer-signature-label { display: block; font-size: 48px; line-height: 72px; font-weight: 600; letter-spacing: -.045em; text-align: right; }
 #root .site-footer nav h2 { font-size: 14px; line-height: 1.5; }
 #root .site-footer :is(p,a,button) { font-size: var(--type-small); }
-#root .site-footer .site-footer-brand { font-size: 28px; }
 #root .site-footer-bottom p { font-size: var(--type-label); }
 @media (max-width: 1023px) {
   :root { --page-gutter: 24px; --space-section: 48px; }
@@ -114,7 +113,6 @@ html { font-family: var(--font-sans); }
   #root .hero-visual { height: 360px; }
   #root .off-hero--split .off-hero-content { gap: 24px; }
   #root .site-footer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
-  #root .site-footer-intro { grid-column: 1/-1; }
 }
 @media (max-width: 767px) {
   :root { --page-gutter: 20px; --space-section: 40px; --space-heading: 24px; --type-hero: clamp(36px,10vw,48px); --type-section: clamp(28px,7.5vw,36px); --type-card: 22px; }
@@ -176,12 +174,13 @@ html { font-family: var(--font-sans); }
   #root .quantum-section-top h2 { margin-block: 16px; }
   #root .quantum-lab-stage { height: 300px; }
   #root .story-head { margin-bottom: 20px; }
-  #root .site-footer { padding-top: 32px; }
-  #root .site-footer-signature { width: 180px; height: 60px; margin-block: 16px; }
-  #root .footer-signature-label { font-size: 36px; line-height: 60px; }
+  #root .site-footer { padding-block: 20px max(12px, env(safe-area-inset-bottom)); }
+  #root .site-footer nav h2 { margin: 0 0 2px; }
+  #root .site-footer-signature { width: 140px; height: 38px; margin-block: 8px; }
+  #root .footer-signature-label { font-size: 28px; line-height: 38px; }
   #root .site-footer nav a { font-size: 14px; }
-  #root .site-footer-grid { gap: 24px 16px; }
-  #root .site-footer-bottom { align-items: flex-start; }
+  #root .site-footer-grid { gap: 14px 16px; }
+  #root .site-footer-bottom { align-items: center; gap: 12px; padding-top: 12px; }
 }
 @media (max-width: 359px) {
   :root { --page-gutter: 16px; }
