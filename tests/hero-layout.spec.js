@@ -35,6 +35,32 @@ test('Small-phone footer keeps all four link groups within the viewport', async 
   }
 });
 
+test('Footer wordmark shares the closing bar without clipping or overlap', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.locator('.site-footer');
+  for (const width of [320, 390, 786, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await footer.scrollIntoViewIfNeeded();
+    const layout = await footer.evaluate(element => {
+      const signature = element.querySelector('.site-footer-signature');
+      const mark = signature.getBoundingClientRect();
+      const legal = element.querySelector('.site-footer-bottom > div:first-child').getBoundingClientRect();
+      const bar = element.querySelector('.site-footer-bottom').getBoundingClientRect();
+      const bounds = element.getBoundingClientRect();
+      return {
+        insideBar: mark.top >= bar.top - 1 && mark.bottom <= bar.bottom + 1,
+        overlapsLegal: mark.left < legal.right && mark.right > legal.left && mark.top < legal.bottom && mark.bottom > legal.top,
+        withinFooter: mark.left >= bounds.left && mark.right <= bounds.right && mark.bottom <= bounds.bottom,
+        columns: getComputedStyle(element.querySelector('.site-footer-grid')).gridTemplateColumns.split(' ').length,
+      };
+    });
+    expect(layout.insideBar).toBe(true);
+    expect(layout.overlapsLegal).toBe(false);
+    expect(layout.withinFooter).toBe(true);
+    expect(layout.columns).toBe(width < 768 ? 2 : 4);
+  }
+});
+
 for (const viewport of [{ width: 1920, height: 1080 }, { width: 844, height: 390 }]) {
   test(`Opening screen fills ${viewport.width}x${viewport.height} without clipping`, async ({ browser }, testInfo) => {
     const page = await browser.newPage({ viewport, reducedMotion: 'reduce', hasTouch: viewport.width < 900 });

@@ -128,3 +128,60 @@ test('Home showcase is a minimal slideshow with keyboard controls', async ({ bro
   await expect(current).toHaveAttribute('src', /approach\/discover/);
   await page.close();
 });
+
+test('Approach slides keep the caption left and artwork right at every size', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const stage = page.locator('.story-stage');
+  await expect(page.locator('#vision-mission')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(stage).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  for (const width of [320, 390, 786, 1440]) {
+    await page.setViewportSize({ width, height: 880 });
+    await stage.scrollIntoViewIfNeeded();
+    const frame = await stage.boundingBox();
+    for (const name of ['discover', 'create', 'deploy']) {
+      await page.getByRole('button', { name: 'Show ' + name }).click();
+      const slide = stage.locator('.is-active');
+      const caption = await slide.locator('figcaption').boundingBox();
+      const art = slide.locator('img');
+      await expect.poll(() => art.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+      const image = await art.boundingBox();
+      expect(caption.x + caption.width).toBeLessThanOrEqual(image.x + 1);
+      expect(image.x + image.width).toBeLessThanOrEqual(frame.x + frame.width);
+      expect((await stage.boundingBox()).height).toBe(frame.height);
+    }
+    const wrap = await page.locator('.story-wrap').boundingBox();
+    for (const neighbor of ['#about', '#collaborate']) {
+      const bounds = await page.locator(neighbor + ' > .container').boundingBox();
+      expect(wrap.x).toBeCloseTo(bounds.x, 0);
+      expect(wrap.width).toBeCloseTo(bounds.width, 0);
+      const padding = await page.locator(neighbor).evaluate(el => getComputedStyle(el).paddingBlock);
+      await expect(page.locator('#vision-mission')).toHaveCSS('padding-block', padding);
+    }
+    expect(frame.height).toBeLessThan(320);
+    if (width === 390 || width === 1440) {
+      await page.locator('.story-wrap').screenshot({ path: testInfo.outputPath('approach-' + width + '.png') });
+    }
+  }
+});
+
+test('Approach playback rotates every two seconds and can be paused and resumed', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const section = page.locator('#vision-mission');
+  await section.scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Show discover' }).click();
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
+  await page.getByRole('button', { name: 'Play slideshow' }).click();
+  await page.clock.runFor(100);
+  const active = section.locator('.story-slide.is-active h3');
+  await expect(active).toHaveText('Questions worth exploring.');
+  for (const title of ['Ideas made buildable.', 'Impact in the real world.', 'Questions worth exploring.']) {
+    await page.clock.fastForward(2000);
+    await expect(active).toHaveText(title);
+  }
+  await page.getByRole('button', { name: 'Pause slideshow' }).click();
+  await page.clock.fastForward(4000);
+  await expect(active).toHaveText('Questions worth exploring.');
+});

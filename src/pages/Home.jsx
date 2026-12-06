@@ -6,11 +6,11 @@ import Industries from "../components/sections/Industries";
 import { startTransition, Suspense, useEffect, useState } from "react";
 import useMediaQuery from "../hooks/useMediaQuery";
 
-export default function Home({ motionEnabled, toggleMotion, initialContent = false }) {
+function DeferredSections({ children }) {
   const mobile = useMediaQuery("(max-width: 900px), (pointer: coarse)");
-  const [contentReady, setContentReady] = useState(initialContent);
+  const [contentReady, setContentReady] = useState(false);
   useEffect(() => {
-    if (initialContent || !mobile) return;
+    if (!mobile) return;
     // Give the full-height hero a paint before mounting below-fold content.
     // No scroll gate or long idle timeout: anchors/content follow next task.
     let timer;
@@ -18,18 +18,23 @@ export default function Home({ motionEnabled, toggleMotion, initialContent = fal
       timer = setTimeout(() => startTransition(() => setContentReady(true)), 0);
     });
     return () => { cancelAnimationFrame(frame); clearTimeout(timer); };
-  }, [mobile, initialContent]);
+  }, [mobile]);
+  return !mobile || contentReady ? children : null;
+}
+
+export default function Home({ motionEnabled, toggleMotion, initialContent = false }) {
+  const sections = <>
+    <Suspense fallback={null}><Technology motionEnabled={motionEnabled} /></Suspense>
+    <Suspense fallback={null}><About motionEnabled={motionEnabled} /></Suspense>
+    <Suspense fallback={null}><StorySlides motionEnabled={motionEnabled} /><Industries /></Suspense>
+  </>;
   return (
     <main id="main">
       <Hero
         motionEnabled={motionEnabled}
         toggleMotion={toggleMotion}
       />
-      {(!mobile || contentReady) && <>
-        <Suspense fallback={null}><Technology motionEnabled={motionEnabled} /></Suspense>
-        <Suspense fallback={null}><About motionEnabled={motionEnabled} /></Suspense>
-        <Suspense fallback={null}><StorySlides motionEnabled={motionEnabled} /><Industries /></Suspense>
-      </>}
+      {initialContent ? sections : <DeferredSections>{sections}</DeferredSections>}
     </main>
   );
 }

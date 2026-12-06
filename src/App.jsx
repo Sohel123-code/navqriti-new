@@ -27,6 +27,14 @@ const subscribePreference = notify => {
 const ResearchTechnology = lazy(loadResearch);
 const offeringPages = { products: lazy(loadProducts), services: lazy(loadServices), platforms: lazy(loadPlatforms), "offering-detail": lazy(loadOfferingDetail), about: lazy(loadAbout), solutions: lazy(loadSolutions), partnerships: lazy(loadPartnerships), legal: lazy(loadLegal) };
 
+function HomeScrollEffects({ scope }) {
+  const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+  useEffect(() => {
+    if (finePointer) return createCinematicScroll(scope.current);
+  }, [finePointer, scope]);
+  return null;
+}
+
 export default function App({ initialPath, initialPage: InitialPage }) {
   const appRef = useRef(null);
   const [pathname, setPathname] = useState(() => normalizePath(initialPath ?? window.location.pathname));
@@ -38,7 +46,6 @@ export default function App({ initialPath, initialPage: InitialPage }) {
   const initial = InitialPage && initialPath === pathname;
   const Page = initial ? InitialPage : isHomePage ? Home : isAIPage ? ArtificialIntelligence
     : isResearchPage ? ResearchTechnology : isContactPage ? Contact : offeringPages[route?.kind] ?? ModulePage;
-  const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const savedPreference = useSyncExternalStore(subscribePreference, readMotionPreference, serverPreference);
   const [sessionPreference, updateMotionPreference] = useState(null);
@@ -73,14 +80,11 @@ export default function App({ initialPath, initialPage: InitialPage }) {
     main.setAttribute("tabindex", "-1");
     main.focus({ preventScroll: true });
   }, [pathname, isAIPage, isResearchPage]);
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!motionEnabled) return;
     const reveals = createScrollReveals(appRef.current);
     return () => reveals.revert();
   }, [motionEnabled, pathname]);
-  useLayoutEffect(() => {
-    if (motionEnabled && finePointer && pathname === "/") return createCinematicScroll(appRef.current);
-  }, [motionEnabled, finePointer, pathname]);
   useLayoutEffect(() => {
     if (normalizePath(window.location.pathname) !== window.location.pathname.replace(/\/$/, "") && window.location.pathname !== "/") {
       window.history.replaceState(window.history.state, "", `${pathname}${window.location.search}${window.location.hash}`);
@@ -104,6 +108,7 @@ export default function App({ initialPath, initialPage: InitialPage }) {
       >
         <Navbar pathname={pathname} key={`navigation:${pathname}`} dark mainId={isAIPage ? "ai-main" : isResearchPage ? "research-main" : "main"} />
         {initial ? content : <Suspense fallback={<div className="detail-loading" role="status" aria-label="Loading page"><span aria-hidden="true" /></div>}>{content}</Suspense>}
+        {isHomePage && motionEnabled && <HomeScrollEffects scope={appRef} />}
         <Footer key={`footer:${pathname}`} motionEnabled={motionEnabled} dark />
         {isContactPage && contactOpen && <Suspense fallback={null}><ContactForm key={contactInterest} initialInterest={contactInterest} dark open={contactOpen} onClose={() => setContactOpen(false)} /></Suspense>}
       </div>

@@ -1,5 +1,6 @@
 .research-process{padding-block:6px;min-width:0}
 .research-process-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:20px}
+.research-process-top>button{display:grid;place-items:center;min-width:44px;min-height:44px;flex-shrink:0}
 .research-process-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:0;list-style:none}
 .research-process-steps li{position:relative;min-width:0}
 .research-process-steps button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;padding:15px 20px 15px 0;border-top:1px solid #444;color:#888;font-size:15px;text-align:left;transition:color .3s,border-color .3s}

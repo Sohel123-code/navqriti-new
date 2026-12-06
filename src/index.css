@@ -72,6 +72,13 @@ img,
 svg {
   display: block;
 }
+/* Media never forces a horizontal scrollbar, whatever its intrinsic size. */
+img,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
 button svg,
 a svg {
   flex-shrink: 0;

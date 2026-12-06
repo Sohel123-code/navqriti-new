@@ -46,6 +46,7 @@ test('Homepage arrows and pause icons remain visible in hover and keyboard state
     await checkStates(page, control);
   }
   const next = page.getByRole('button', { name: 'Next slide', exact: true });
+  await page.getByRole('button', { name: 'Show discover' }).click();
   await next.hover();
   await page.locator('.story-controls').screenshot({ path: testInfo.outputPath('slideshow-hover.png') });
   await next.click();

@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function useAutoCycle(ref, count, enabled, interval = 4500) {
+export default function useAutoCycle(ref, count, enabled, interval = 4500, threshold = 0.25) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const restart = useRef(null);
   useEffect(() => {
     if (!enabled || paused) return;
     let timer;
@@ -17,23 +18,29 @@ export default function useAutoCycle(ref, count, enabled, interval = 4500) {
     };
     const observer = new IntersectionObserver(
       ([entry]) => {
-        visible = entry.isIntersecting;
+        visible = entry.intersectionRatio >= threshold;
         sync();
       },
-      { threshold: 0.25 },
+      { threshold },
     );
     observer.observe(ref.current);
+    restart.current = sync;
     document.addEventListener("visibilitychange", sync);
     return () => {
+      restart.current = null;
       clearInterval(timer);
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
-  }, [ref, count, enabled, interval, paused, active]);
+  }, [ref, count, enabled, interval, paused, threshold]);
   return {
     active,
-    setActive,
+    setActive: index => {
+      setActive(index);
+      restart.current?.();
+    },
     paused,
+    setPaused,
     toggle: () => setPaused((value) => !value),
   };
 }

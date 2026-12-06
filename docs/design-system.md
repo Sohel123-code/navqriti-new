@@ -24,7 +24,7 @@ python -m fontTools.subset public/fonts/roboto-latin-wght-normal.woff2 --output-
 | Eyebrows and metadata | `--type-label` | 12 px | 400 / 1.6 |
 | Form fields | fixed accessibility baseline | 16 px | 400 / 1.5 |
 | Navbar wordmark | branding exception | 28 px; phones 23–25 px | 750 / 1.2 |
-| Footer signature | decorative branding exception | 48 px desktop, 28 px phone | 600 |
+| Footer signature | static wordmark | 36 px desktop, 26 px phone | 600 |
 
 Headings use modest negative tracking; body copy does not use tight display tracking. Italic serif treatments were removed. Small metadata and logos are intentional role-based exceptions, not alternative fonts. `--mono` and `--font-mono` now alias Roboto; avoid introducing a separate monospace download. Native browser controls also inherit the family. SVG illustrations and text baked into the existing company video are assets, not live website typography.
 
@@ -63,7 +63,7 @@ Footer variables (`--footer-bg`, `--footer-ink`, `--footer-muted`, `--footer-rul
 - Hero text has no horizontal parallax and no negative margins. Home artwork occupies its own column; phones stack copy, artwork and controls in normal document order.
 - Main hero and content heights follow content on mobile. No full-height scroll runway is required to read a section.
 - Most page heroes fill the visible screen below the sticky navbar. On Home at 768–1024 px in portrait, the two-column composition sizes to its content with 24 px above the row and 16 px below. Artwork reserves a separate area above the phase controls. Both rules live in `hero-layout.css` and allow larger text to expand the section.
-- The footer starts with Explore, Offerings, Connect and Legal. On phones the groups form two columns with a 14 px row gap and links at least 44 px tall. The right-aligned signature occupies 240 × 72 px on desktop and 140 × 38 px on phones.
+- The footer starts with four link columns. Below 768 px the groups form two columns with a 6 px row gap. Links have a minimum height of 30 px on desktop and 44 px on phones and touch devices. The NavQriti wordmark is centered below the copyright and back-to-top row in a 176 × 50 px slot, or 120 × 32 px on phones.
 - Semantic headings are allowed to wrap; grids use `minmax(0, 1fr)`. Do not fix text-card heights or suppress overflow to conceal a broken layout.
 - Card disclosures preserve their title and button; expanded content stays in document flow.
 

@@ -68,7 +68,18 @@ Capability detection no longer creates a throwaway WebGL context before React re
 
 `useMediaQuery` shares one MediaQueryList/listener per query, with stable subscriptions and cleanup when its last subscriber leaves. Touch-only visits render hover headings as ordinary text and omit decorative pointer tracking. Desktop hover feedback remains available, including when device capabilities change.
 
-The homepage slideshow assigns image sources within 400 px of the section. The three AI approach images load within 240 px of their reserved frames, keeping about 371 KB off the initial mobile request path. On a direct visit all sections are already in the HTML. On a client-side mobile navigation to Home, the hero mounts first and the remaining sections follow in a lower-priority update. Hash navigation also handles sections arriving after the route changes.
+The homepage slideshow assigns image sources within 400 px of the section. Its three 240 px WebPs together occupy 5,368 bytes. The 640 px set occupies 16,934 bytes, and the original 1,200 px set occupies 61,244 bytes. The browser chooses one size per slide based on the artwork column and screen density. A single two-second interval runs while the section is visible and playback is enabled. The interval stops when the document is hidden.
+
+On a direct visit all homepage sections are already in the HTML. On client-side mobile navigation to Home the hero mounts first and the remaining sections follow in a lower-priority update. The direct-load path skips that viewport subscription. Desktop pointer detection updates the homepage scroll effect independently of the page content. Hash navigation handles sections arriving after a route change. On the AI page the three approach images load within 240 px of their reserved frames, keeping about 371 KB off the initial mobile request path.
+
+### Homepage slideshow verification
+
+Local production preview, three cold Lighthouse runs per device profile, December 6, 2026. Values below are medians. Final desktop blocking time ranged from 20.5 to 138 ms across the three runs.
+
+| Profile | Performance before → after | Total blocking time before → after | Final LCP |
+| --- | --- | --- | --- |
+| Mobile | 99 → 99 | 2 → 0 ms | 1.98 s |
+| Desktop | 100 → 100 | 22.5 → 36.5 ms | 0.51 s |
 
 ## Mobile artwork
 

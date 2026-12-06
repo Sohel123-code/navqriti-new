@@ -49,7 +49,7 @@ Homepage slideshow arrows and pause controls invert their foreground and backgro
 | Homepage sculpture modes | 3,000 ms; `HeroVisual.jsx` |
 | Name meaning cycle | 4,000 ms after formation/fallback readiness; `NameStory.jsx` |
 | Homepage frontiers | 2,000 ms; `Technology.jsx` |
-| Homepage slideshow | 6,000 ms while visible; manual navigation stops autoplay; `StorySlides.jsx` |
+| Homepage slideshow | Discover, Create and Deploy rotate every 2,000 ms while at least 35% of the section is visible in the active tab. Manual navigation pauses playback. The play button resumes it when motion is enabled. |
 | Research domains | 6,000 ms; `ResearchDomainTicker.jsx` |
 
 For other timings, edit the owning component or hook call rather than adding competing timers. The headline hover ripple uses pointer events and a 380 ms native transform transition with overshoot easing, plus a 180 ms colour transition; it does not load Framer Motion or run a permanent frame loop. Existing explicit pause controls and system reduced-motion settings must remain functional. Touch users access the same content through buttons and disclosures without needing hover.

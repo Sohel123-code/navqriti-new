@@ -25,11 +25,11 @@ export default function Footer({ motionEnabled, dark = false }) {
             {group.title === "Connect" && <a className="site-footer-email" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowUpRight size={13} aria-hidden="true" /></a>}
           </nav>)}
         </div>
-        <div className="site-footer-signature" ref={signature}>
-          {ready ? <Suspense fallback={<span className="footer-signature-label">NavQriti</span>}><ParticleText motionEnabled={motionEnabled} color={dark ? "#f7f7f5" : "#191919"} /></Suspense> : <span className="footer-signature-label">NavQriti</span>}
-        </div>
-        <div className="site-footer-bottom" data-reveal>
+        <div className="site-footer-bottom">
           <div><p>© {new Date().getFullYear()} NavQriti. All rights reserved.</p><p>A unit of Nyeras Edu-Tech and Innovations Private Limited.</p></div>
+          <div className="site-footer-signature" ref={signature}>
+            {ready ? <Suspense fallback={<span className="footer-signature-label">NavQriti</span>}><ParticleText motionEnabled={motionEnabled} color={dark ? "#f7f7f5" : "#191919"} /></Suspense> : <span className="footer-signature-label">NavQriti</span>}
+          </div>
           <button className="site-footer-top" type="button" aria-label="Back to top" onClick={() => {
             window.scrollTo({ top: 0, behavior: motionEnabled ? "smooth" : "instant" });
           }}><ArrowUp size={20} aria-hidden="true" /></button>

@@ -96,7 +96,7 @@ Keep each GPU module behind a lazy import and `useSceneReady`. Mobile hardware, 
 
 The AI orb's vendor runtime uses a bounded detached scene cache on desktop because the vendor can finish asynchronous model loading after a route changes. It pauses when detached. The AI capability ribbon retains its content controls; research domains now use compact image tabs and a detail panel. The quantum field is an illustration, not a validated quantum simulator.
 
-The homepage uses `components/sections/StorySlides.jsx` and `story-slides.css`: three Discover/Create/Deploy images with captions, automatic progression while visible, dots, previous/next buttons and keyboard arrow navigation. Manual interaction stops automatic progression. The `#vision-mission` anchor is preserved. The earlier company film is no longer mounted.
+The homepage uses `components/sections/StorySlides.jsx` and `story-slides.css` for its Discover/Create/Deploy slideshow at `#vision-mission`. It uses the same container, section heading scale and vertical padding as the surrounding homepage sections. Desktop stage selectors and the active caption share the left column, opposite a framed illustration. On phones the selectors span the full width above the caption and artwork. The slides share grid tracks to keep the layout steady as they rotate. Keyboard arrows select a slide. Play and pause control the two-second rotation when motion is enabled.
 
 Footer particles are imported only near the footer on capable desktop devices. The static signature is used on phones/reduced-motion views. Footer links remain normal HTML.
 

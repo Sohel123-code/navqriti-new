@@ -9,7 +9,7 @@
   color: var(--ink);
   color-scheme: dark;
 }
-.app--home :is(.hero, .about, .technology, .story-slides, .industries) { background: var(--paper); }
+.app--home :is(.hero, .about, .technology, .industries) { background: var(--paper); }
 .app--home .hero h1 { text-shadow: none; }
 .app--home .hero-bottom { justify-content: flex-end; }
 .app--home :is(.muted, .hero-period, .story-head h2 span) { color: #a6a6a0; }
@@ -43,7 +43,6 @@
   pointer-events: none;
 }
 .frontier-visual:has(.frontier-canvas[data-ready="true"]) .frontier-illustration { visibility: hidden; }
-.app--home .story-stage { border: 1px solid var(--line); }
 .app--home .story-stage:focus-visible { outline-color: var(--ink); }
 .app--home .icon-button:hover { background: #242424; }
 

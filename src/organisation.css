@@ -14,7 +14,7 @@
 @keyframes org-rotate{to{transform:rotate(405deg)}}
 .org-name-explorer{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
 .org-name-buttons{display:flex;gap:25px;justify-content:space-between;border-bottom:1px solid #fff3}
-.org-name-buttons button{padding:16px 0 25px;font-size:clamp(40px,6vw,90px);letter-spacing:-.06em;color:#737c6b;border-bottom:2px solid transparent}
+.org-name-buttons button{min-width:44px;padding:16px 0 25px;font-size:clamp(40px,6vw,90px);letter-spacing:-.06em;color:#737c6b;border-bottom:2px solid transparent}
 .org-name-buttons button[aria-pressed=true]{color:#f4f5f2;border-bottom-color:#e3ecd7}
 .org-name-description h3{font-size:29px;margin-bottom:15px}
 .org-name-description p{color:#abb3a3;font-size:15px}
