@@ -5,10 +5,10 @@
 .org-purpose-cards .off-eyebrow{margin:25px 0 12px}
 .org-purpose-cards h3{font-size:29px;margin-bottom:16px}
 .org-purpose-cards p:not(.off-eyebrow){font-size:14px;color:#abb3a3}
-.org-name-art,.org-partner-art{position:relative;display:grid;place-items:center;min-width:0;height:350px;isolation:isolate;overflow:hidden}
+.org-name-art{position:relative;display:grid;place-items:center;min-width:0;height:350px;isolation:isolate;overflow:hidden}
 .org-name-art>span{font-size:clamp(43px,5vw,75px);letter-spacing:-.06em;font-weight:600}
 .org-name-art>span>span{color:#a7b49a}
-.org-name-art i,.org-partner-art i{position:absolute;border:1px solid #acba9a40;width:260px;height:260px;transform:rotate(45deg);border-radius:25%;z-index:-1;animation:org-rotate 30s linear infinite}
+.org-name-art i{position:absolute;border:1px solid #acba9a40;width:260px;height:260px;transform:rotate(45deg);border-radius:25%;z-index:-1;animation:org-rotate 30s linear infinite}
 .org-name-art i:nth-of-type(2){width:310px;height:310px;animation-direction:reverse}
 .org-name-art i:nth-of-type(3){width:210px;height:210px}
 @keyframes org-rotate{to{transform:rotate(405deg)}}
@@ -25,9 +25,6 @@
 .org-journey li:not(:last-child):after{content:"↗";position:absolute;right:4px;top:20px;color:#aeb8a1}
 .org-journey h3{font-size:26px;margin:20px 0 12px}
 .org-journey p{color:#a6b09a;font-size:14px}
-.org-partner-art i{width:230px;height:230px;border-radius:50%;transform:translateX(-50px);animation:org-partner 8s ease-in-out infinite}
-.org-partner-art i:nth-child(2){transform:translateX(50px);animation-direction:reverse;animation-delay:-4s}
-@keyframes org-partner{50%{transform:translateX(50px) rotateY(35deg)}}
 .org-proposal-label{margin-bottom:28px}
 .org-proposal-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(32px,5vw,72px);align-items:start}
 #root .app .org-proposal-intro h2{font-size:var(--type-section-compact);line-height:1.2;letter-spacing:-.035em}
@@ -51,4 +48,4 @@
 @media(max-width:850px){.org-proposal-layout{grid-template-columns:1fr;gap:28px}.org-proposal-intro{max-width:560px}.org-proposal-note{max-width:100%}}
 @media(max-width:450px){.org-proposal-timeline{padding:22px 18px}.org-proposal-step{gap:14px;grid-template-columns:38px minmax(0,1fr)}.org-proposal-number{width:38px;height:38px}.org-proposal-step:not(:last-child)::before{left:18px;top:38px}#root .app .org-proposal-step h3{font-size:var(--type-card)}.org-proposal-action{width:100%;justify-content:space-between}}
 @media(max-width:850px){.org-purpose{grid-template-columns:1fr;gap:10px}.org-purpose-cards{grid-template-columns:1fr 1fr}.org-name-explorer{gap:30px}.org-name-buttons{gap:14px}}
-@media(max-width:600px){.org-purpose-cards,.org-two-columns,.org-name-explorer{grid-template-columns:1fr}.org-name-art,.org-partner-art{height:260px}.org-name-art i{width:200px;height:200px}.org-name-art i:nth-of-type(2){width:250px;height:250px}.org-name-art i:nth-of-type(3){width:160px;height:160px}.org-name-buttons button{font-size:52px}.org-journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.org-journey h3{font-size:23px}.org-journey p{font-size:12px}.org-purpose-cards article{padding:25px}}
+@media(max-width:600px){.org-purpose-cards,.org-two-columns,.org-name-explorer{grid-template-columns:1fr}.org-name-art{height:260px}.org-name-art i{width:200px;height:200px}.org-name-art i:nth-of-type(2){width:250px;height:250px}.org-name-art i:nth-of-type(3){width:160px;height:160px}.org-name-buttons button{font-size:52px}.org-journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.org-journey h3{font-size:23px}.org-journey p{font-size:12px}.org-purpose-cards article{padding:25px}}

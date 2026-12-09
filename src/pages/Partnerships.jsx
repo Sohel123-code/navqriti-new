@@ -2,7 +2,7 @@ import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import ScrollRevealText from "../components/ui/ScrollRevealText";
 import TextHoverEffects from "../components/ui/TextHoverEffects";
 import { partnershipTypes } from "../data/organisation";
-import { OfferingHero, Reveal, SectionTitle, ProgramCard, OfferingIcon } from "../components/offerings/OfferingPrimitives";
+import { OfferingHero, Reveal, SectionTitle, ProgramCard } from "../components/offerings/OfferingPrimitives";
 import "../offerings.css";
 import "../organisation.css";
 
@@ -23,9 +23,7 @@ export default function Partnerships({ motionEnabled, toggleMotion }) {
         toggleMotion={toggleMotion}
         background="Plasma"
         backgroundPalette="reference"
-      >
-        <div className="org-partner-art" aria-hidden="true"><i /><i /><OfferingIcon name="network" size={75} /></div>
-      </OfferingHero>
+      />
 
       <section className="off-wrap off-section">
         <Reveal motionEnabled={motionEnabled}><SectionTitle number="01" eyebrow="WAYS TO COLLABORATE" title={<TextHoverEffects text="Start with a shared question." />} /></Reveal>
