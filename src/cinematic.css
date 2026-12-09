@@ -20,7 +20,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
 .image-stage.is-expanded .image-stage-art { filter: brightness(1); scale: 1; }
 .image-stage-shade { position: absolute; inset: 0; background: linear-gradient(0deg, #050505 0%, #050505b5 15%, #05050500 60%, #05050577 100%); pointer-events: none; }
 .image-stage-trigger { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 26px; padding: 25px 8px; color: #eee; z-index: 2; text-align: left; }
-.image-stage-trigger > span:nth-child(2) { writing-mode: vertical-rl; text-orientation: mixed; font-size: 15px; }
+.image-stage-trigger > span:nth-child(2) { writing-mode: horizontal-tb; text-orientation: mixed; font-size: 12px; line-height: 1.35; letter-spacing: .04em; text-transform: uppercase; overflow-wrap: anywhere; }
 .image-stage.is-expanded .image-stage-trigger { flex-direction: row; align-items: start; padding: 24px 28px; gap: 15px; }
 .image-stage.is-expanded .image-stage-trigger > span:nth-child(2) { writing-mode: horizontal-tb; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
 .image-stage-plus { margin-top: auto; font-size: 22px; font-weight: 300; }
@@ -79,7 +79,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; heig
   .image-stage { flex: 1 1 0; min-height: 56px; transition: flex .3s cubic-bezier(.44,0,.56,1); }
   .image-stage.is-expanded { flex: 7 1 0; }
   .image-stage-trigger, .image-stage.is-expanded .image-stage-trigger { flex-direction: row; align-items: start; padding: 18px 20px; gap: 16px; }
-  .image-stage-trigger > span:nth-child(2), .image-stage.is-expanded .image-stage-trigger > span:nth-child(2) { writing-mode: horizontal-tb; font-size: 12px; }
+  .image-stage-trigger > span:nth-child(2), .image-stage.is-expanded .image-stage-trigger > span:nth-child(2) { writing-mode: horizontal-tb; font-size: 11px; }
   .image-stage-plus { margin: -7px 0 0 auto; }
   .image-stage-copy { left: 24px; right: 24px; bottom: 24px; }
   .image-stage-copy h3 { font-size: 44px; }

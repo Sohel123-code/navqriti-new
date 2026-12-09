@@ -11,22 +11,38 @@
 .research-process-number{font-size:100px;letter-spacing:-.08em;color:#555;line-height:1}
 .research-process-caption h3{font-size:clamp(28px,3vw,42px);margin-bottom:14px}
 .research-process-caption p{font-size:14px;line-height:1.7;color:#aaa;max-width:340px}
-.research-principles{margin-top:40px;border-top:1px solid #333}
-.research-principles details{border-bottom:1px solid #333}
-.research-principles summary{display:flex;align-items:center;gap:30px;padding:24px 0;cursor:pointer;list-style:none}
-.research-principles summary::-webkit-details-marker,.research-domain-summary summary::-webkit-details-marker{display:none}
-.research-principles summary h3{font-size:clamp(21px,2.6vw,34px);line-height:1.2;flex:1}
-.research-principles summary svg{transition:transform .25s;flex-shrink:0}
-.research-principles details[open] svg{transform:rotate(45deg)}
-.research-principles details p{padding:0 44px 24px;color:#aaa;font-size:14px;line-height:1.7;animation:research-answer .3s ease}
-@keyframes research-answer{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.research-principles summary:hover h3{color:#bcbcbc}
-.research-domain-explorer summary:focus-visible,.research-principles summary:focus-visible{outline:2px solid white;outline-offset:5px}
+#root .research-approach { padding-block: clamp(20px, 3svh, 30px); }
+#root .research-approach .quantum-path-heading { margin: 8px 0 16px; }
+#root .app main .research-approach h2 { font-size: var(--type-section-compact); }
+.research-principle-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: clamp(16px, 2vw, 26px);
+  border: 1px solid #373737;
+  border-radius: 12px;
+  background: #111;
+  color: #f5f5f5;
+}
+.research-principle-card > span { font: 12px var(--mono); color: inherit; opacity: .75; }
+#root .research-principle-card h3 { margin: 4px 0 0; font-size: var(--type-subhead); color: inherit; }
+#root .research-principle-card p { margin: 0; color: inherit; opacity: .85; }
+.research-approach .ai-topic-carousel :focus-visible { outline-color: white; }
+@media (hover: hover) and (pointer: fine) {
+  .research-principle-card:hover { background-color: white; color: #111; border-color: white; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app:not(.motion-paused) .research-principle-card {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+}
+.research-domain-summary summary::-webkit-details-marker { display: none; }
+.research-domain-explorer summary:focus-visible { outline: 2px solid white; outline-offset: 5px; }
 .research-collaboration .quantum-steps{margin-top:35px}
 .research-collaboration .research-intro{font-size:13px;margin-top:20px}
 
 @media(max-width:900px){.research-process-caption{grid-template-columns:70px minmax(0,1fr);gap:18px}.research-process-number{font-size:75px}}
-@media(max-width:600px){.research-process-caption{margin-top:25px;min-height:130px}.research-principles summary{gap:15px;padding-block:22px}.research-principles details p{padding:0 28px 22px;font-size:13px}.research-principles summary h3{font-size:23px}}
+@media(max-width:600px){.research-process-caption{margin-top:25px;min-height:130px}}
 
 /* Compact domain selector. Scoped above the shared heading defaults. */
 #root .research-domains-heading { margin-bottom: 24px; max-width: 760px; }
@@ -73,4 +89,4 @@
  .research-domain-lead { gap: 12px; }
  .research-domain-index { width: 32px; height: 32px; }
 }
-@media(prefers-reduced-motion:reduce) { .research-domain-content,.research-principles details p { animation:none!important; } .research-domain-explorer * { transition:none!important; } }
+@media(prefers-reduced-motion:reduce) { .research-domain-content { animation:none!important; } .research-domain-explorer * { transition:none!important; } }

@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, X } from "lucide-react";
-import { navigation } from "../../data/navigation";
 
-export default function MobileMenu({ pathname, open, onClose, showPartnerLink = true, dark = false }) {
+export default function MobileMenu({ navigation, pathname, open, onClose, showPartnerLink = true, dark = false }) {
   const ref = useRef(null);
   useEffect(() => {
     if (open && !ref.current.open) {
@@ -13,18 +12,8 @@ export default function MobileMenu({ pathname, open, onClose, showPartnerLink = 
   }, [open]);
   const navigate = (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const url = new URL(event.currentTarget.href);
     ref.current.close();
     onClose();
-    if (url.pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "")) {
-      event.preventDefault();
-      requestAnimationFrame(() => {
-        if (url.hash) document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: "instant", block: "start" });
-        else window.scrollTo({ top: 0, behavior: "instant" });
-        window.history.replaceState(window.history.state, "", url.href);
-        document.dispatchEvent(new CustomEvent("navqriti:route-position", { detail: window.scrollY }));
-      });
-    }
   };
   return (
     <dialog
@@ -51,15 +40,15 @@ export default function MobileMenu({ pathname, open, onClose, showPartnerLink = 
         </button>
       </div>
       <nav>
-        {navigation.map((item, index) => item.children ? <details className="mobile-nav-group" key={item.label} open={item.children.some(link => pathname === link.href || pathname.startsWith(`${link.href}/`))}><summary><span className="mono">0{index + 1}</span>{item.label}<span aria-hidden="true">+</span></summary><div>{item.children.map(link => <a href={link.href} key={link.href} onClick={navigate} aria-current={pathname === link.href ? "page" : undefined}>{link.label}<ArrowUpRight size={17} /></a>)}</div></details> : (
-          <a key={item.href} href={item.href} onClick={navigate}>
+        {navigation.map((item, index) => item.children ? <details className="mobile-nav-group" key={item.label} open={item.active}><summary data-active={item.active}><span className="mono">0{index + 1}</span><span className="nav-page-label">{item.label}</span><span aria-hidden="true">+</span></summary><div>{item.children.map(link => <a href={link.href} key={link.href} onClick={navigate} aria-current={pathname === link.href ? "page" : undefined}><span className="nav-page-label">{link.label}</span><ArrowUpRight size={17} /></a>)}</div></details> : (
+          <a key={item.href} href={item.href} onClick={navigate} aria-current={pathname === item.href ? "page" : undefined}>
             <span className="mono">0{index + 1}</span>
-            {item.label}
+            <span className="nav-page-label">{item.label}</span>
             <ArrowUpRight size={22} />
           </a>
         ))}
       </nav>
-      {showPartnerLink && <a className="partner-link" href="/contact" onClick={navigate}>Contact <ArrowUpRight size={18} /></a>}
+      {showPartnerLink && <a className="partner-link" href="/contact" onClick={navigate} aria-current={pathname === "/contact" ? "page" : undefined}><span className="nav-page-label">Contact</span> <ArrowUpRight size={18} /></a>}
       <p className="eyebrow">Discover. Create. Deploy.</p>
     </dialog>
   );

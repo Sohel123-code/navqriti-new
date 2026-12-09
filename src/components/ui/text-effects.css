@@ -6,3 +6,21 @@ hover-letter{display:inline-block;transform-origin:center bottom;transition:tran
 .text-effect-accessible{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
 @media(prefers-reduced-motion:reduce){reveal-word,hover-letter{transform:none!important;filter:none!important;opacity:1!important;transition:none!important}}
 @media print{reveal-word{transform:none!important;filter:none!important;opacity:1!important}}
+/* A single stepped timeline reveals both lines without changing their size. */
+@property --hero-typed {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1000;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .app:not(.motion-paused) .hero-typewriter {
+    animation: hero-type-in calc(var(--hero-length) * 65ms) steps(var(--hero-length), end) backwards;
+  }
+  .hero-typewriter reveal-word > * {
+    opacity: clamp(0, calc(var(--hero-typed, 1000) - var(--hero-index)), 1);
+  }
+}
+@keyframes hero-type-in {
+  from { --hero-typed: 0; }
+  to { --hero-typed: var(--hero-length); }
+}

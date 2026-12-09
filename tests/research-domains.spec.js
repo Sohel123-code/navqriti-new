@@ -1,5 +1,39 @@
 import { test, expect } from '@playwright/test';
 
+for (const width of [320, 768, 1440]) {
+  test(`How we work carousel at ${width}px`, async ({ browser }) => {
+    const touch = width < 900;
+    const page = await browser.newPage({ viewport: { width, height: 850 }, hasTouch: touch });
+    await page.goto('/research-technology');
+    const region = page.getByRole('region', { name: 'How we work', exact: true });
+    const track = region.getByRole('group');
+    const cards = region.getByRole('article');
+    const previous = region.getByRole('button', { name: /Previous/ });
+    const next = region.getByRole('button', { name: /Next/ });
+    await region.scrollIntoViewIfNeeded();
+    await expect(cards).toHaveCount(6);
+    await expect(previous).toBeDisabled();
+    const visibleCount = width > 900 ? 3 : width > 600 ? 2 : 1;
+    expect(await track.evaluate(el => Math.round(el.clientWidth / el.firstElementChild.offsetWidth))).toBe(visibleCount);
+    await expect(cards.first().getByText('Start with a real-world question.')).toBeInViewport();
+    if (!touch) {
+      await cards.first().hover();
+      await expect(cards.first()).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(cards.first().locator('h3')).toHaveCSS('color', 'rgb(17, 17, 17)');
+    }
+    for (let i = 1; i <= 6 - visibleCount; i++) {
+      if (touch) await next.tap(); else await next.click();
+      await expect.poll(() => track.evaluate(el => Math.round(el.scrollLeft / (el.children[1].offsetLeft - el.children[0].offsetLeft)))).toBe(i);
+    }
+    await expect(next).toBeDisabled();
+    await expect(cards.last().getByText('Apply the research')).toBeInViewport();
+    await track.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(next).toBeEnabled();
+    await page.close();
+  });
+}
+
 for (const width of [320, 390, 768, 1440]) {
   test(`Research cards and focus details at ${width}px`, async ({ browser }, testInfo) => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 900, isMobile: width < 768 });

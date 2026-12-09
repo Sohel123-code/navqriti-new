@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { lazy, Suspense, useRef } from 'react';
 import useSceneReady from '../../hooks/useSceneReady';
 const ParticleText = lazy(() => import('../ui/ParticleText'));
@@ -12,7 +12,7 @@ const groups = [
   { title: "Legal", links: [["Privacy Policy", "/privacy-policy"], ["Terms of Use", "/terms"], ["Cookie Preferences", "/cookie-preferences"]] },
 ];
 
-export default function Footer({ motionEnabled, dark = false }) {
+export default function Footer({ pathname, motionEnabled, dark = false }) {
   const signature = useRef(null);
   const ready = useSceneReady(signature);
   return (
@@ -21,7 +21,7 @@ export default function Footer({ motionEnabled, dark = false }) {
         <div className="site-footer-grid">
           {groups.map(group => <nav key={group.title} aria-label={`Footer ${group.title}`} data-reveal>
             <h2>{group.title}</h2>
-            <ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>
+            <ul>{group.links.map(([label, href]) => <li key={label}><a href={href} aria-current={pathname === href ? "page" : undefined}><span className="nav-page-label">{label}</span></a></li>)}</ul>
             {group.title === "Connect" && <a className="site-footer-email" href={`mailto:${contactEmail}`}>{contactEmail}<ArrowUpRight size={13} aria-hidden="true" /></a>}
           </nav>)}
         </div>
@@ -30,9 +30,6 @@ export default function Footer({ motionEnabled, dark = false }) {
           <div className="site-footer-signature" ref={signature}>
             {ready ? <Suspense fallback={<span className="footer-signature-label">NavQriti</span>}><ParticleText motionEnabled={motionEnabled} color={dark ? "#f7f7f5" : "#191919"} /></Suspense> : <span className="footer-signature-label">NavQriti</span>}
           </div>
-          <button className="site-footer-top" type="button" aria-label="Back to top" onClick={() => {
-            window.scrollTo({ top: 0, behavior: motionEnabled ? "smooth" : "instant" });
-          }}><ArrowUp size={20} aria-hidden="true" /></button>
         </div>
       </Container>
     </footer>

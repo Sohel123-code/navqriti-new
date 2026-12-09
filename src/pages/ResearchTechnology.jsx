@@ -9,6 +9,7 @@ import QuantumFieldFallback from "../components/ui/QuantumFieldFallback";
 import FrontierIllustration from "../components/ui/FrontierIllustration";
 import { researchPrinciples, researchCollaboration } from "../data/researchContent";
 import ResearchDomainTicker from "../components/ui/ResearchDomainTicker";
+import TopicCarousel from "../components/ui/TopicCarousel";
 import ResearchProcess from "../components/ui/ResearchProcess";
 import "../quantum.css";
 import "../research-interactions.css";
@@ -77,9 +78,9 @@ export default function ResearchTechnology({ motionEnabled, toggleMotion }) {
 
       </section>
 
-      <section className="quantum-path quantum-wrap" aria-labelledby="quantum-path-title">
+      <section className="quantum-path quantum-wrap research-approach" aria-labelledby="quantum-path-title">
         <Reveal motionEnabled={motionEnabled}><p className="quantum-eyebrow">03 / OUR APPROACH</p><div className="quantum-path-heading"><h2 id="quantum-path-title"><ScrollRevealText>How we <span>work.</span></ScrollRevealText></h2></div></Reveal>
-        <div className="research-principles">{researchPrinciples.map(([title, description], index) => <Reveal key={title} motionEnabled={motionEnabled}><details name="research-principles"><summary><span className="quantum-eyebrow">0{index + 1}</span><h3><ScrollRevealText>{title}</ScrollRevealText></h3><Plus size={20} aria-hidden="true" /></summary><p><ScrollRevealText>{description}</ScrollRevealText></p></details></Reveal>)}</div>
+        <TopicCarousel label="How we work" cardClassName="research-principle-card" items={researchPrinciples} motionEnabled={motionEnabled} />
       </section>
       <section className="quantum-path research-collaboration quantum-wrap" id="research-collaboration" aria-labelledby="research-collaboration-title">
         <Reveal motionEnabled={motionEnabled}><p className="quantum-eyebrow">04 / COLLABORATION</p><div className="quantum-path-heading"><h2 id="research-collaboration-title"><ScrollRevealText>Build <span>with us.</span></ScrollRevealText></h2></div><p className="research-intro"><ScrollRevealText>Universities. Researchers. Industry. Innovators.</ScrollRevealText></p></Reveal>

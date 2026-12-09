@@ -1,0 +1,26 @@
+.ai-topic-track {
+  --card-gap: 16px;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--card-gap)) / 3);
+  gap: var(--card-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-block: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4a4a transparent;
+}
+.ai-topic-track > article { min-width: 0; scroll-snap-align: start; }
+.ai-topic-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.ai-topic-controls button { display: grid; place-items: center; width: 44px; height: 44px; color: #eee; background: transparent; border: 1px solid #525252; border-radius: 50%; }
+.ai-topic-controls button:disabled { opacity: .4; }
+.ai-topic-controls button:enabled:hover { background: #eee; color: #111; }
+.ai-topic-carousel :focus-visible { outline: 2px solid #67e8f9; outline-offset: 2px; }
+@media (max-width: 900px) {
+  .ai-topic-track { grid-auto-columns: calc((100% - var(--card-gap)) / 2); }
+}
+@media (max-width: 600px) {
+  .ai-topic-track { grid-auto-columns: 100%; }
+}

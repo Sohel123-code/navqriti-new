@@ -57,13 +57,19 @@ Footer variables (`--footer-bg`, `--footer-ink`, `--footer-muted`, `--footer-rul
 
 ## Layout and rhythm
 
+- Desktop and mobile menus, footer groups and related-policy links retain the current page. A small dot precedes its label and its active menu group. The exact page link uses `aria-current="page"`. The wordmark links to Home. The keyboard skip link moves focus to the main content.
 - Shared content width: at most **1280 px**, centred. Gutters: 32 px desktop, 24 px tablet, 20 px phone, 16 px below 360 px.
-- Section padding: **64 px**, dropping to 48 px below 1024 px and 40 px below 768 px. Adjacent sections each own their padding.
-- Heading-to-content spacing: 32 px desktop / 24 px phone. Standard card gaps are 16–24 px.
+- Shared body sections use 28?44 px of vertical padding on desktop, 24?36 px on tablets and 20?30 px on phones. Spacing scales with viewport height. Heading gaps are 22 px on desktop and 16 px on phones.
+- Featured Products share equal columns and aligned actions. Service cards form three columns from 768 px, two down to 521 px, and one on smaller phones. All six services show their descriptions and capability lists on initial render. Hover adds visual feedback.
+- Institutional pathways use four upright panels on desktop. Selecting a panel opens its details inside the card. At 900 px and below, the panels stack as an accordion. Titles read horizontally at every width.
+- Pathway expansion takes 520 ms and the incoming details fade in over 320 ms. Pausing motion or enabling reduced motion switches panels immediately.
+- On the AI page, the support and audience headings sit above manually controlled carousels. Each shows three cards on desktop, two on tablet and one on phones. Swipe, arrow keys and previous/next buttons move the strip. All six workflow stages and the three illustrated examples remain in page order.
+- The homepage Observatory scales its artwork with viewport height. The AI approach section caps its illustrations at 240 px and pairs each thumbnail with its caption on phones.
+- On fine pointers, card surfaces lift by 3 px with a subtle neutral shadow and retain their resting border colour. The shared effect respects reduced-motion settings and the site motion switch. Touch navigation uses the same links, buttons and disclosures.
 - Hero text has no horizontal parallax and no negative margins. Home artwork occupies its own column; phones stack copy, artwork and controls in normal document order.
 - Main hero and content heights follow content on mobile. No full-height scroll runway is required to read a section.
 - Most page heroes fill the visible screen below the sticky navbar. On Home at 768–1024 px in portrait, the two-column composition sizes to its content with 24 px above the row and 16 px below. Artwork reserves a separate area above the phase controls. Both rules live in `hero-layout.css` and allow larger text to expand the section.
-- The footer starts with four link columns. Below 768 px the groups form two columns with a 6 px row gap. Links have a minimum height of 30 px on desktop and 44 px on phones and touch devices. The NavQriti wordmark is centered below the copyright and back-to-top row in a 176 × 50 px slot, or 120 × 32 px on phones.
+- The footer starts with four link columns. Below 768 px the groups form two columns with a 6 px row gap. Links have a minimum height of 30 px on desktop and 44 px on phones and touch devices. The NavQriti wordmark is centered below the copyright row in a 176 × 50 px slot, or 120 × 32 px on phones.
 - Semantic headings are allowed to wrap; grids use `minmax(0, 1fr)`. Do not fix text-card heights or suppress overflow to conceal a broken layout.
 - Card disclosures preserve their title and button; expanded content stays in document flow.
 

@@ -25,7 +25,7 @@ export default function Impact({ motionEnabled }) {
         </div>
         <div className="impact-gallery-bottom mono">
           <span>{pinned ? <><ArrowDown size={13} /> SCROLL TO EXPLORE</> : "SELECT A STAGE"}</span>
-          <a href="#collaborate" aria-label="Continue to collaboration" title="Continue to collaboration"><ArrowUpRight size={17} /></a>
+          <a href="/partnerships" aria-label="Explore partnerships" title="Explore partnerships"><ArrowUpRight size={17} /></a>
         </div>
       </div>
     </section>

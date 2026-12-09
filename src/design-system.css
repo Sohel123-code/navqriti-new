@@ -29,8 +29,8 @@
   --type-body: 16px;
   --type-small: 14px;
   --type-label: 12px;
-  --space-section: 64px;
-  --space-heading: 32px;
+  --space-section: clamp(28px, 5svh, 44px);
+  --space-heading: 22px;
   --page-gutter: 32px;
   --content-width: 1280px;
   --accent-violet: #7c3aed;
@@ -66,13 +66,47 @@ html { font-family: var(--font-sans); }
 #root .hero-bottom { padding-block: 24px; }
 #root .brand { display: flex; align-items: center; width: auto; min-width: 0; overflow: visible; mix-blend-mode: normal; }
 #root .brand-wordmark { font-size: 28px; line-height: 1.2; font-weight: 750; color: inherit; }
-#root .technology .frontier-heading { translate: none; margin-bottom: 32px; }
+#root .technology { padding-top: 6px; }
+#root .technology .frontier-heading { translate: none; margin: 10px 0 16px; }
+#root .technology .frontier-heading > p { max-width: 460px; margin: 0; font-size: var(--type-small); line-height: 1.7; }
 #root [data-parallax='title'], #root [data-parallax='frontier-title'], #root .about-grid, #root .about-grid > :last-child { translate: none; rotate: none; }
 #root .identity-visual { translate: none; scale: 1; height: 280px; }
 #root .identity-story { padding-block: 24px 0; margin-top: 32px; }
 #root .identity-fallback { font-size: clamp(54px,9vw,120px); }
 #root .frontier-scroll-track { height: auto; }
-#root .frontier-scroll-track .frontier-frame { position: relative; top: auto; height: auto; min-height: 480px; }
+#root .frontier-scroll-track .frontier-frame {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(clamp(190px, 39svh, 348px), auto) auto;
+  padding-inline: clamp(14px, 2vw, 28px);
+}
+#root .frontier-frame-top { margin: 0; padding-block: 10px; }
+#root .frontier-frame-top > span { white-space: nowrap; }
+#root .frontier-frame .frontier-visual { grid-area: 2 / 2; height: auto; min-height: 0; }
+#root .frontier-frame .frontier-copy { grid-area: 2 / 1; padding: 14px 12px 14px 0; min-height: 0; animation: none; }
+#root .frontier-copy[aria-hidden=true] { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  #root .app:not(.motion-paused) .frontier-copy[aria-hidden=false] { animation: frontier-copy-in .25s ease; }
+}
+#root .frontier-copy h3 { margin: 0 0 6px; }
+#root .frontier-copy .frontier-description { margin: 0; max-width: 40ch; min-height: 0; }
+#root .frontier-copy .underlined-link { margin-top: 6px; min-height: 44px; }
+#root .frontier-controls--minimal { grid-row: 3; margin: 0; padding-block: 2px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+#root .frontier-controls--minimal > nav { grid-column: 2; width: auto; justify-self: center; }
+#root .frontier-controls--minimal > .frontier-pause { grid-column: 3; justify-self: end; margin-inline: 0; }
+#root .frontier-visual .frontier-illustration { inset: 3% 5%; width: 90%; height: 94%; }
+#root .frontier-axis { left: 50%; bottom: 10px; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+/* Six services read as a formal 3 × 2 block on desktop and tablet. */
+#root .off-service-grid.off-program-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+@media (max-width: 767px) { #root .off-service-grid.off-program-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 520px) { #root .off-service-grid.off-program-grid { grid-template-columns: 1fr; } }
+/* Card surfaces share one radius so mixed grids line up across routes. */
+#root .app main :is(.off-featured, .off-program-card, .off-service-card, .off-pathway, .off-motion-card, .audience-cluster, .audience-hub, .off-platform-principle) { border-radius: 16px; }
+#root .app main :is(.off-program-card, .off-service-card, .off-featured) { height: 100%; }
+#root .app main :is(.off-program-card, .off-service-card, .off-featured, .off-pathway, .off-motion-card, .audience-cluster) :is(h3, .off-service-title) { writing-mode: horizontal-tb; }
 #root .off-hero { min-height: 560px; }
 #root .off-hero-content { padding-block: 64px 48px; }
 #root .off-hero--split .off-hero-content { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 40px; }
@@ -102,14 +136,14 @@ html { font-family: var(--font-sans); }
 #root .site-footer :is(p,a,button) { font-size: var(--type-small); }
 #root .site-footer-bottom p { font-size: var(--type-label); }
 @media (max-width: 1023px) {
-  :root { --page-gutter: 24px; --space-section: 48px; }
+  :root { --page-gutter: 24px; --space-section: clamp(24px, 4.5svh, 36px); }
   #root .site-footer-signature :is(.footer-particle-word > span, .footer-signature-label) { font-size: 28px; line-height: 40px; }
   #root .hero-main { min-height: 0; }
   #root .hero-visual { height: 360px; }
   #root .off-hero--split .off-hero-content { gap: 24px; }
 }
 @media (max-width: 767px) {
-  :root { --page-gutter: 20px; --space-section: 40px; --space-heading: 24px; --type-hero: clamp(36px,10vw,48px); --type-section: clamp(28px,7.5vw,36px); --type-card: 22px; }
+  :root { --page-gutter: 20px; --space-section: clamp(20px, 4svh, 30px); --space-heading: 16px; --type-hero: clamp(36px,10vw,48px); --type-section: clamp(28px,7.5vw,36px); --type-card: 22px; }
   #root .shared-navbar .navbar-inner { gap: 12px; }
   #root .shared-navbar .brand { width: auto; margin-right: auto; }
   #root .brand-wordmark { font-size: 25px; }
@@ -128,11 +162,12 @@ html { font-family: var(--font-sans); }
   #root .identity-visual { height: 210px; }
   #root .identity-bottom nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   #root .identity-bottom nav button { min-height: 60px; }
-  #root .frontier-frame { min-height: 0; padding: 20px; }
-  #root .frontier-copy { padding: 20px 0; }
-  #root .frontier-visual { min-height: 0; height: 230px; }
-  #root .frontier-number, #root .frontier-tags { margin-block: 12px; }
-  #root .frontier-copy h3 { min-height: 0; }
+  #root .frontier-scroll-track .frontier-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto; }
+  #root .frontier-frame .frontier-copy { grid-area: 2 / 1; padding: 18px 0 4px; }
+  #root .frontier-frame .frontier-visual { grid-area: 3 / 1; height: clamp(144px, min(46vw, 24svh), 222px); margin-top: 4px; }
+  #root .frontier-visual .frontier-illustration { inset: 0; width: 100%; height: 100%; }
+  #root .frontier-controls--minimal { grid-area: 4 / 1; }
+  #root .frontier-axis { display: block; bottom: 2px; font-size: 7px; }
   #root .off-hero { min-height: 0; }
   #root .off-hero-content { padding-block: 40px 32px; }
   #root .off-hero--split .off-hero-content { grid-template-columns: minmax(0,1fr); }
@@ -159,8 +194,6 @@ html { font-family: var(--font-sans); }
   #root .ai-heading { text-align: left; }
   #root .ai-heading .ai-description { margin: 16px 0 0; }
   #root .ai-heading h2 { margin-top: 16px; }
-  #root .ai-support-grid, #root .ai-audience-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
-  #root .ai-info-card { min-height: 0; padding: 24px; }
   #root .quantum-hero { min-height: 0; height: auto; }
   #root .quantum-hero-copy { padding-block: 40px 32px; }
   #root .quantum-hero-foot { gap: 16px; padding-bottom: 24px; }
@@ -176,4 +209,41 @@ html { font-family: var(--font-sans); }
 }
 @media (prefers-reduced-motion: reduce) {
   #root *, #root *::before, #root *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+}
+
+/* Cards share an interaction across routes. Touch layouts keep their resting geometry. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #root .app:not(.motion-paused) main :is(
+    .off-program-card, .off-service-card, .off-featured, .off-motion-card,
+    .off-platform-principle, .off-platform-visual, .audience-cluster, .audience-hub,
+    .org-purpose-cards article, .org-proposal-step, .ai-info-card, .ai-workflow-card,
+    .ai-challenges > *, .ai-solution-art, .ai-capability-frame, .ai-pathway-node,
+    .research-domain-tabs button, .research-domain-summary,
+    .quantum-access, .quantum-compute, .off-detail-steps article,
+    .quantum-steps > div, .contact-enquiry-grid article, .legal-current-site,
+    .cookie-controls, .frontier-frame, .story-art, .stakeholder-row, .off-audiences article,
+    .org-journey li, .platform-card
+  ) {
+    transition: translate .16s ease-out, box-shadow .16s ease-out;
+    &:is(:hover, :focus-within) {
+      translate: 0 -3px;
+      box-shadow: 0 3px 14px #0002;
+    }
+  }
+}
+#root .ai-workflow-card { margin-bottom: var(--space-heading); }
+#root .quantum-lab-stage { height: clamp(220px, 37svh, 380px); }
+#root .legal-body > section { margin-bottom: var(--space-heading); padding-bottom: var(--space-heading); }
+@media (max-width: 600px) {
+  #root .off-featured-grid { gap: 14px; }
+  /* Keep the product label horizontal: a slim icon header instead of a narrow side strip. */
+  #root .off-featured { display: flex; grid-template-columns: none; }
+  #root .off-featured-copy { grid-area: auto; }
+  #root .off-product-art { grid-area: auto; height: 88px; display: flex; align-items: center; justify-content: flex-start; gap: 14px; padding-inline: 18px; }
+  #root .off-product-art > i { display: none; }
+  #root .off-product-art > svg { position: static; width: 44px; height: 44px; transform: none; }
+  #root .off-product-art > span { position: static; align-self: center; max-width: 48%; margin-left: auto; padding: 0; text-align: right; line-height: 1.5; }
+}
+@media (min-width: 701px) and (max-height: 800px) {
+  #root .off-products section[aria-labelledby="products-featured-title"] { padding-block: 24px; }
 }

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu } from "lucide-react";
-import { navigation } from "../../data/navigation";
+import { navigationForPage } from "../../data/navigation";
 import Container from "../ui/Container";
 import MobileMenu from "./MobileMenu";
 import NavDropdown from "./NavDropdown";
@@ -9,6 +9,8 @@ export default function Navbar({ pathname, dark = false, mainId = "main", showPa
   // Keep native disclosure state on reopen, but build the drawer only on its first use.
   const [menuOpen, setMenuOpen] = useState(null);
   const headerRef = useRef(null);
+  const navigation = navigationForPage(pathname);
+  const showContact = showPartnerLink;
   useLayoutEffect(() => {
     const header = headerRef.current;
     const app = header.closest('.app');
@@ -30,14 +32,14 @@ export default function Navbar({ pathname, dark = false, mainId = "main", showPa
             <span className="brand-wordmark">NavQriti</span>
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
-            {navigation.map((item) => item.children ? <NavDropdown pathname={pathname} key={item.label} item={item} /> : (
-              <a key={item.href} href={item.href} aria-current={pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}>
-                {item.label}
+            {navigation.map((item) => item.children ? <NavDropdown key={item.label} item={item} pathname={pathname} /> : (
+              <a key={item.href} href={item.href} aria-current={item.href === pathname ? "page" : undefined}>
+                <span className="nav-page-label">{item.label}</span>
               </a>
             ))}
           </nav>
-          {showPartnerLink && <a className="nav-contact" href="/contact">
-            Contact <ArrowUpRight size={17} />
+          {showContact && <a className="nav-contact" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
+            <span className="nav-page-label">Contact</span><ArrowUpRight size={17} />
           </a>}
           <button
             className="menu-toggle icon-button"
@@ -50,9 +52,10 @@ export default function Navbar({ pathname, dark = false, mainId = "main", showPa
         </Container>
       </header>
       {menuOpen !== null && <MobileMenu
+        navigation={navigation}
         pathname={pathname}
         dark={dark}
-        showPartnerLink={showPartnerLink}
+        showPartnerLink={showContact}
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
       />}

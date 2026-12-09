@@ -27,6 +27,11 @@ const subscribePreference = notify => {
 const ResearchTechnology = lazy(loadResearch);
 const offeringPages = { products: lazy(loadProducts), services: lazy(loadServices), platforms: lazy(loadPlatforms), "offering-detail": lazy(loadOfferingDetail), about: lazy(loadAbout), solutions: lazy(loadSolutions), partnerships: lazy(loadPartnerships), legal: lazy(loadLegal) };
 
+function PageScrolling({ motionEnabled, pathname }) {
+  useLenis(motionEnabled, pathname);
+  return null;
+}
+
 function HomeScrollEffects({ scope }) {
   const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
   useEffect(() => {
@@ -57,7 +62,6 @@ export default function App({ initialPath, initialPage: InitialPage }) {
   const previousPath = useRef(pathname);
   const navigate = useCallback(path => { setContactOpen(false); setPathname(path); }, []);
   const motionEnabled = motionPreference ?? !reducedMotion;
-  useLenis(motionEnabled, pathname);
   useHashNavigation();
   useOffscreenPause(pathname);
   useEffect(() => {
@@ -108,8 +112,9 @@ export default function App({ initialPath, initialPage: InitialPage }) {
       >
         <Navbar pathname={pathname} key={`navigation:${pathname}`} dark mainId={isAIPage ? "ai-main" : isResearchPage ? "research-main" : "main"} />
         {initial ? content : <Suspense fallback={<div className="detail-loading" role="status" aria-label="Loading page"><span aria-hidden="true" /></div>}>{content}</Suspense>}
+        <PageScrolling motionEnabled={motionEnabled} pathname={pathname} />
         {isHomePage && motionEnabled && <HomeScrollEffects scope={appRef} />}
-        <Footer key={`footer:${pathname}`} motionEnabled={motionEnabled} dark />
+        <Footer key={`footer:${pathname}`} pathname={pathname} motionEnabled={motionEnabled} dark />
         {isContactPage && contactOpen && <Suspense fallback={null}><ContactForm key={contactInterest} initialInterest={contactInterest} dark open={contactOpen} onClose={() => setContactOpen(false)} /></Suspense>}
       </div>
       <div className="a11y-status" role="status" aria-live="polite">{announcement}</div>

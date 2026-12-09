@@ -1,5 +1,4 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
-import { ArrowDownRight } from "lucide-react";
 import Container from "../ui/Container";
 import HeroText from "./HeroText";
 import HeroVisual from "./HeroVisual";
@@ -39,12 +38,6 @@ export default function Hero({ motionEnabled, toggleMotion }) {
             motionEnabled={motionEnabled}
             toggleMotion={toggleMotion}
           />
-        </div>
-        <div className="hero-bottom" data-hero-fade data-parallax="subtle" data-reveal>
-          <a href="#frontiers" className="scroll-cue">
-            <span className="mono">SCROLL TO DISCOVER</span>
-            <ArrowDownRight size={23} />
-          </a>
         </div>
       </Container>
     </section>

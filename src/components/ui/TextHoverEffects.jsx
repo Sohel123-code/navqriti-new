@@ -5,7 +5,7 @@ import "./text-effects.css";
 
 // Neighbor-aware lift and color ripple. Native transitions avoid loading the
 // animation engine on the homepage just for a pointer-only enhancement.
-export default function TextHoverEffects({ text }) {
+export default function TextHoverEffects({ text, typingOffset }) {
   const enabled = useContext(MotionPreferenceContext);
   const canHover = useMediaQuery("(hover: hover) and (pointer: fine)");
   const ref = useRef(null);
@@ -27,8 +27,24 @@ export default function TextHoverEffects({ text }) {
     const move = event => { const letter = event.target.closest("hover-letter"); update(letter ? letters.indexOf(letter) : -1); };
     const leave = () => update(-1);
     host.addEventListener("pointerover", move); host.addEventListener("pointerleave", leave);
-    return () => { host.removeEventListener("pointerover", move); host.removeEventListener("pointerleave", leave); letters.forEach(letter => letter.removeAttribute("style")); };
+    return () => {
+      host.removeEventListener("pointerover", move);
+      host.removeEventListener("pointerleave", leave);
+      update(-1);
+    };
   }, [enabled, text, canHover]);
-  if (!canHover) return <hover-text ref={ref}>{text}</hover-text>;
-  return <hover-text ref={ref} data-text-hover><span className="text-effect-accessible">{text}</span><hover-visual aria-hidden="true">{text.split(/(\s+)/).map((word, i) => /^\s+$/.test(word) ? word : <hover-word key={i}><reveal-word>{Array.from(word).map((letter, j) => <hover-letter key={j}>{letter}</hover-letter>)}</reveal-word></hover-word>)}</hover-visual></hover-text>;
+  const typing = typingOffset !== undefined;
+  if (!canHover && !typing) return <hover-text ref={ref}>{text}</hover-text>;
+  const Glyph = canHover ? "hover-letter" : "span";
+  return <hover-text ref={ref} data-text-hover={canHover || undefined}>
+    <span className="text-effect-accessible">{text}</span>
+    <hover-visual aria-hidden="true">
+      {Array.from(text.matchAll(/\S+|\s+/gu), ({ 0: word, index }) =>
+        /^\s/u.test(word) ? word : <hover-word key={index}><reveal-word>
+          {Array.from(word, (letter, j) => <Glyph key={j}
+            style={typing ? { "--hero-index": typingOffset + index + j } : undefined}>{letter}</Glyph>)}
+        </reveal-word></hover-word>
+      )}
+    </hover-visual>
+  </hover-text>;
 }

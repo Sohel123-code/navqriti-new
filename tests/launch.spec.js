@@ -2,6 +2,33 @@ import { test, expect } from '@playwright/test';
 
 const routes = ['/', '/about', '/artificial-intelligence', '/research-technology', '/products', '/products/deeptech-career-compass', '/products/nxtmove', '/services', '/platforms', '/platforms/nyeras-lms', '/solutions', '/partnerships', '/contact', '/privacy-policy', '/terms', '/cookie-preferences'];
 
+for (const width of [390, 1440]) {
+  test(`Navigation marks the current page on all routes at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const path of routes) {
+      await page.goto(path);
+      await expect(page.locator('main h1')).toBeVisible();
+      let menu = page.locator('.shared-navbar');
+      if (width < 768) {
+        await page.getByRole('button', { name: 'Open navigation' }).click();
+        menu = page.getByRole('dialog', { name: 'Navigation' });
+      } else {
+        const group = menu.locator('button[data-active="true"]');
+        if (await group.count()) await group.click();
+      }
+      const current = menu.locator('a[aria-current="page"]');
+      await expect(current).toHaveCount(1);
+      await expect(current).toHaveAttribute('href', path);
+      await expect(current).toBeVisible();
+      expect(await current.locator('.nav-page-label').evaluate(el => getComputedStyle(el, '::before').width)).toBe('6px');
+      if (width < 768) await page.keyboard.press('Escape');
+      const footerLink = page.locator(`.site-footer a[href="${path}"]`);
+      if (await footerLink.count()) await expect(footerLink).toHaveAttribute('aria-current', 'page');
+    }
+  });
+}
+
 for (const width of [320, 390, 768, 1440]) {
   test.describe(`${width}px layout`, () => {
     test.use({ viewport: { width, height: 900 }, isMobile: width < 768, hasTouch: width < 900 });
@@ -37,7 +64,14 @@ for (const width of [320, 390, 768, 1440]) {
       expect(metrics.clipped, JSON.stringify(metrics.clipped)).toEqual([]);
       const hero = page.locator('main .hero, main .off-hero, main .ai-hero, main .quantum-hero, main .partnership-intro, main .legal-heading').first();
       const opening = await hero.boundingBox();
-      expect(opening.y + opening.height, 'The next section must start below the opening viewport').toBeGreaterThanOrEqual(899);
+      if (route === '/' && width >= 768 && width <= 1024 && width < page.viewportSize().height) {
+        // The portrait-tablet homepage intentionally fits its hero to the copy and poster.
+        expect(opening.height).toBeLessThan(page.viewportSize().height);
+        const controls = await page.locator('.visual-controls').boundingBox();
+        expect(controls.y + controls.height).toBeLessThanOrEqual(opening.y + opening.height);
+      } else {
+        expect(opening.y + opening.height, 'The next section must start below the opening viewport').toBeGreaterThanOrEqual(899);
+      }
       expect(errors).toEqual([]);
       expect(failures).toEqual([]);
       if (width === 390 || width === 1440) await page.screenshot({ path: testInfo.outputPath('page.png'), fullPage: true });
@@ -91,6 +125,38 @@ test('Reduced motion, refresh, history and readable selection', async ({ browser
   await page.close();
 });
 
+for (const width of [390, 1440]) {
+  test(`Homepage typewriter reveals both lines in order without reflow at ${width}px`, async ({ browser }) => {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width === 390 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+    const title = page.getByRole('heading', { name: 'Creating what’s next.', level: 1 });
+    const frames = await title.evaluate(async heading => {
+      await document.fonts.ready;
+      const glyphs = [...heading.querySelectorAll('reveal-word > *')];
+      const sample = () => ({
+        letters: glyphs.filter(el => Number(getComputedStyle(el).opacity) === 1).map(el => el.textContent).join(''),
+        height: heading.getBoundingClientRect().height,
+      });
+      const full = sample();
+      heading.style.animation = 'none';
+      void heading.offsetWidth;
+      heading.style.removeProperty('animation');
+      const typing = heading.getAnimations().find(animation => animation.animationName === 'hero-type-in');
+      typing.pause();
+      return [65 * 4 + 1, 65 * 8 + 1, typing.effect.getTiming().duration].map(time => {
+        typing.currentTime = time;
+        return { ...sample(), fullHeight: full.height };
+      });
+    });
+    expect(frames.map(frame => frame.letters)).toEqual(['Crea', 'Creating', 'Creatingwhat’snext.']);
+    for (const frame of frames) expect(frame.height).toBe(frame.fullHeight);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(title).toHaveCSS('animation-name', 'none');
+    await page.close();
+  });
+}
+
 test('Home hover feedback resets and respects motion preference', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
@@ -114,7 +180,7 @@ test('Home showcase is a minimal slideshow with keyboard controls', async ({ bro
   await page.goto('/');
   await expect(page.locator('main > section')).toHaveCount(5);
   expect(await page.locator('main > section').evaluateAll(sections => sections.map(section => section.id))).toEqual(['home', 'frontiers', 'about', 'vision-mission', 'collaborate']);
-  await expect(page.locator('.scroll-cue')).toHaveAttribute('href', '#frontiers');
+  await expect(page.locator('.hero-actions a')).toHaveAttribute('href', '/research-technology');
   await page.locator('#vision-mission').scrollIntoViewIfNeeded();
   expect(await page.locator('#vision-mission video').count()).toBe(0);
   const current = page.locator('#vision-mission .story-slide.is-active img');

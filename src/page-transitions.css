@@ -40,5 +40,4 @@ main:focus { outline: none; }
 .frontier-dot { width: 6px; height: 6px; border-radius: 10px; background: #b1b1ab; transition: width .4s ease,background .4s ease; }
 [aria-pressed=true]>.frontier-dot { width: 22px; background: #222; }
 .app .frontier-controls.frontier-controls--minimal>.frontier-pause { margin: 0; }
-@media (max-width: 767px) { .app .frontier-frame .frontier-copy { min-height: 310px; } }
 @media (prefers-reduced-motion: reduce) { .detail-entrance,.detail-entrance .ai-orb,.detail-loading>span,.detail-navigation { animation: none; }.frontier-dot { transition: none; } }

@@ -1,22 +1,15 @@
 import ScrollRevealText from "../components/ui/ScrollRevealText";
-import PartnerLink from "../components/ui/PartnerLink";
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Cpu, GraduationCap, Pause, Play, Sparkles } from "lucide-react";
 import ScrollReveal from "../components/ui/ScrollReveal";
 import AIParticleHero from "../components/hero/AIParticleHero";
+import TopicCarousel from "../components/ui/TopicCarousel";
 import AICapabilityRibbon from "../components/ui/AICapabilityRibbon";
-import SceneBoundary from "../components/ui/SceneBoundary";
 import { aiAudiences, aiPathway, ecosystemSupport } from "../data/aiPageContent";
 import "../ai.css";
 
-import useSceneReady from '../hooks/useSceneReady';
-const LiquidImage = lazy(() => import("../components/ui/LiquidImage"));
-const closingAlt = "Two figures supporting each other across a particle landscape";
 function Reveal(props) {
   return <ScrollReveal {...props} variant="cinematic" />;
-}
-function ClosingImage() {
-  return <img className="ai-liquid-fallback" src="/images/ai/closing.png" alt={closingAlt} loading="lazy" />;
 }
 
 function ApproachImage({ file }) {
@@ -39,9 +32,6 @@ function ApproachImage({ file }) {
 function Heading({ number, label, title, children }) {
   return <div className="ai-heading"><p className="ai-kicker">//{number} — {label}</p><h2><ScrollRevealText>{title}</ScrollRevealText></h2>{children && <p className="ai-description"><ScrollRevealText>{children}</ScrollRevealText></p>}</div>;
 }
-function Actions() {
-  return <div className="ai-actions"><a className="ai-pill" href="#ai-product">Explore AI capabilities</a></div>;
-}
 function WorkflowGraphic({ stage }) {
   return <div className="ai-workflow-art" style={{ backgroundImage: `url(/images/ai/workflow-${stage === 1 ? "two" : "one"}.png)` }} aria-label="Illustrative learning workflow">
     <div className="ai-terminal">
@@ -52,8 +42,6 @@ function WorkflowGraphic({ stage }) {
 }
 
 export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) {
-  const closingRef = useRef(null);
-  const closingReady = useSceneReady(closingRef);
   useEffect(() => {
     document.title = "NavQriti AI — Build with AI. Own the Understanding.";
     const theme = document.querySelector('meta[name="theme-color"]');
@@ -68,8 +56,8 @@ export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) 
       <section className="ai-hero" id="ai-top">
         <AIParticleHero motionEnabled={motionEnabled} />
         <div className="ai-wrap ai-hero-content">
-          <Reveal motionEnabled={motionEnabled}><p className="ai-kicker">// NAVQRITI / ARTIFICIAL INTELLIGENCE</p><h1><ScrollRevealText>BUILD<br />WITH AI.</ScrollRevealText></h1></Reveal>
-          <Reveal className="ai-hero-side" motionEnabled={motionEnabled}><p><ScrollRevealText>Own the understanding.<br />AI ecosystem access and institutional support for purposeful learning, research and real-world applications.</ScrollRevealText></p><Actions /></Reveal>
+          <Reveal motionEnabled={motionEnabled}><p className="ai-kicker">// NAVQRITI / ARTIFICIAL INTELLIGENCE</p><h1><ScrollRevealText>BUILD<br /><span className="ai-headline-emphasis">WITH AI.</span></ScrollRevealText></h1></Reveal>
+          <Reveal className="ai-hero-side" motionEnabled={motionEnabled}><p><ScrollRevealText>Own the understanding.<br />AI ecosystem access and institutional support for purposeful learning, research and real-world applications.</ScrollRevealText></p></Reveal>
         </div>
         <button className="ai-motion-control" onClick={toggleMotion} aria-label={motionEnabled ? "Pause page animations" : "Play page animations"}>{motionEnabled ? <Pause size={13} /> : <Play size={13} />}<span>{motionEnabled ? "PAUSE MOTION" : "PLAY MOTION"}</span></button>
       </section>
@@ -90,11 +78,7 @@ export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) 
           <h2 id="ai-ecosystem-title"><ScrollRevealText>AI Ecosystem Access &amp; Institutional Support</ScrollRevealText></h2>
           <p className="ai-description"><ScrollRevealText>Practical support for learning, research, experimentation and development across a broad AI ecosystem.</ScrollRevealText></p>
         </Reveal>
-        <div className="ai-support-grid">
-          {ecosystemSupport.map(([title, text], i) => <Reveal as="article" className="ai-info-card" order={i % 3} motionEnabled={motionEnabled} key={title}>
-            <span className="ai-mini">0{i + 1} / SUPPORT</span><h3><ScrollRevealText>{title}</ScrollRevealText></h3><p><ScrollRevealText>{text}</ScrollRevealText></p>
-          </Reveal>)}
-        </div>
+        <TopicCarousel cardClassName="ai-info-card" label="AI ecosystem support" items={ecosystemSupport} motionEnabled={motionEnabled} />
         <Reveal motionEnabled={motionEnabled}><p className="ai-access-note">Access is available through eligible, approved or partner-supported arrangements. Provider terms, institutional permissions, licensing, eligibility and project requirements apply.</p></Reveal>
         <Reveal motionEnabled={motionEnabled} className="ai-solution-art ai-ecosystem-visual"><div>{["Explore relevant systems", "Experiment with purpose", "Build understanding", "Apply responsibly"].map(t => <span key={t}><i />{t}</span>)}</div></Reveal>
       </section>
@@ -106,9 +90,7 @@ export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) 
 
       <section className="ai-section ai-wrap" id="ai-audiences">
         <Reveal motionEnabled={motionEnabled}><Heading number="05" label="WHO THIS IS FOR" title={<>A PATHWAY FOR<br />YOUR AMBITION.</>}>Learning, research or organisational change. Start with your objectives.</Heading></Reveal>
-        <div className="ai-audience-grid">{aiAudiences.map(([title, text], i) => <Reveal as="article" className="ai-info-card" order={i % 3} motionEnabled={motionEnabled} key={title}>
-          <span className="ai-mini">0{i + 1}</span><h3><ScrollRevealText>{title}</ScrollRevealText></h3><p><ScrollRevealText>{text}</ScrollRevealText></p>
-        </Reveal>)}</div>
+        <TopicCarousel cardClassName="ai-info-card" label="AI audiences" items={aiAudiences} motionEnabled={motionEnabled} />
       </section>
 
       <section className="ai-section ai-wrap" id="ai-workflow">
@@ -129,16 +111,6 @@ export default function ArtificialIntelligence({ motionEnabled, toggleMotion }) 
 
       </section>
 
-      <section className="ai-closing ai-closing-compact">
-        <div ref={closingRef} className="ai-closing-image" data-reveal>
-          <SceneBoundary fallback={<ClosingImage />}>
-            <Suspense fallback={<ClosingImage />}>
-              {closingReady ? <LiquidImage src="/images/ai/closing.png" alt={closingAlt} motionEnabled={motionEnabled} contain reveal={false} /> : <ClosingImage />}
-            </Suspense>
-          </SceneBoundary>
-        </div>
-        <Reveal motionEnabled={motionEnabled}><p className="ai-kicker">//07 — PARTNER WITH NAVQRITI</p><h2><ScrollRevealText>BUILD WITH AI.<br />OWN THE UNDERSTANDING.</ScrollRevealText></h2><p className="ai-description ai-audience-copy"><ScrollRevealText>Shape a practical pathway for learning, research, prototypes or responsible institutional AI adoption around your objectives.</ScrollRevealText></p><PartnerLink dark /></Reveal>
-      </section>
     </main>
   </div>;
 }

@@ -36,7 +36,6 @@ export default function Technology({ motionEnabled }) {
             <br />
             <span className="muted">Grounded in purpose.</span>
           </ScrollRevealText></h2>
-          <p><ScrollRevealText>Technology-led. Problem-driven.</ScrollRevealText></p>
         </div>
         <div className="frontier-scroll-track" data-scroll-scene>
         <div
@@ -50,7 +49,7 @@ export default function Technology({ motionEnabled }) {
             <span>
               <i /> THE FRONTIER OBSERVATORY
             </span>
-            <span>FORM / {technology.number}</span>
+            <span>{technology.number} / {String(technologies.length).padStart(2, "0")}</span>
           </div>
           <div className="frontier-visual">
             <FrontierIllustration subject={technology.art} className="frontier-illustration" />
@@ -64,19 +63,16 @@ export default function Technology({ motionEnabled }) {
                 </Suspense>
               </SceneBoundary>
             )}
-            <span className="frontier-axis mono">RESEARCH ↔ POSSIBILITY</span>
           </div>
-          <div className="frontier-copy" key={technology.id}>
-            <span className="frontier-number mono">/ {technology.number}</span>
-            <p className="frontier-tags mono">{technology.tags}</p>
-            <h3><ScrollRevealText>{technology.title}</ScrollRevealText></h3>
-            <p className="frontier-description"><ScrollRevealText>{technology.description}</ScrollRevealText></p>
-            {technology.id !== "deeptech" ? <a className="underlined-link" href={technology.id === "quantum" ? "/research-technology" : "/artificial-intelligence"}>
-              {technology.id === "quantum" ? "Explore research" : "Discover AI"} <ArrowUpRight size={16} />
-            </a> : <a className="underlined-link" href="#collaborate">
-              Our partnerships <ArrowUpRight size={16} />
-            </a>}
-          </div>
+          {technologies.map((item, index) => (
+            <div key={item.id} className="frontier-copy" aria-hidden={active !== index} inert={active !== index}>
+              <h3>{item.title}</h3>
+              <p className="frontier-description">{item.description}</p>
+              <a className="underlined-link" href={item.id === "deeptech" ? "/partnerships" : item.id === "quantum" ? "/research-technology" : "/artificial-intelligence"}>
+                {item.id === "deeptech" ? "Our partnerships" : item.id === "quantum" ? "Explore research" : "Discover AI"} <ArrowUpRight size={16} />
+              </a>
+            </div>
+          ))}
           <div className="frontier-controls frontier-controls--minimal">
             <nav aria-label="Technology frontiers">
               {technologies.map((item, index) => (

@@ -10,7 +10,7 @@
 .legal-contents h2{font:11px var(--mono);text-transform:uppercase;margin-bottom:15px}
 .legal-contents ol,.legal-mobile-contents ol{padding-left:20px;color:#a4af99}
 .legal-contents a,.legal-mobile-contents a{font-size:12px;line-height:1.5;display:inline-block;padding:7px 0}
-.legal-body{min-width:0}
+.legal-body{min-width:0;max-width:80ch;margin-inline:auto}
 .legal-body>section{scroll-margin-top:120px;padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid #fff2}
 .legal-body h2{font-size:24px;line-height:1.35;font-weight:450;letter-spacing:-.03em;margin:0 0 20px}
 .legal-body h2>span,.legal-body h2>reveal-text>span{font:10px var(--mono);color:#9fa990;margin-right:15px}

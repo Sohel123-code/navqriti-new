@@ -49,26 +49,22 @@ export const technologies = [
   {
     id: "intelligence",
     number: "01",
-    title: "Artificial & extended intelligence",
-    description: "Generative and agentic systems that expand human capability.",
-    tags: "AI / MACHINE INTELLIGENCE / AGENTIC AI",
+    title: "Artificial intelligence",
+    description: "Create with models and automate tasks with agents.",
     art: "network",
   },
   {
     id: "quantum",
     number: "02",
-    title: "Quantum & advanced computing",
-    description:
-      "New computational possibilities. Deeper scientific discovery.",
-    tags: "QUANTUM / COMPUTING / DATA SCIENCE",
+    title: "Quantum computing",
+    description: "Explore new ways to process information.",
     art: "orbital",
   },
   {
     id: "deeptech",
     number: "03",
-    title: "Intelligent systems & DeepTech",
-    description: "Robotics and autonomous systems for real-world challenges.",
-    tags: "AUTONOMY / ROBOTICS / DEEPTECH",
+    title: "Robotics & autonomy",
+    description: "Machines that sense, decide and act.",
     art: "grid",
   },
 ];
