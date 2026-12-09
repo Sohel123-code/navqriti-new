@@ -67,8 +67,6 @@
 .off-feature-list li{padding:9px 0;border-top:1px solid #ffffff12;display:flex;gap:12px}
 .off-feature-list li:before{content:"+";color:#67e8f9}
 .off-program-card>.off-text-link{margin-top:auto}
-.off-card-shimmer{position:absolute;width:45%;height:140%;inset:-20% auto auto -20%;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff08,transparent);transition:transform .32s ease-out;pointer-events:none;z-index:-1}
-@media(hover:hover){.off-page[data-motion=true] .off-program-card:hover .off-card-shimmer{transform:translateX(360%) skewX(-18deg)}}
 .off-details{width:100%;margin-bottom:15px;font-size:12px}
 .off-details summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none;color:#c5c2cf}
 .off-details summary::-webkit-details-marker{display:none}

@@ -211,6 +211,44 @@ html { font-family: var(--font-sans); }
   #root *, #root *::before, #root *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
 }
 
+/* One light sweep per pointer entry. The overlay stays inside the surface
+   without clipping content, focus rings or decorative connectors. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(.app:not(.motion-paused) main) :where(
+    .off-program-card, .off-service-card, .off-featured, .off-motion-card,
+    .off-platform-principle, .off-platform-visual, .off-pathway, .off-pathway-choice,
+    .off-detail-steps article, .off-audiences article, .off-layer,
+    .org-purpose-cards article, .org-name-description, .org-proposal-step, .org-proposal-note,
+    .org-journey li, .audience-cluster, .audience-hub, .platform-card,
+    .ai-info-card, .ai-workflow-card, .ai-challenges > *, .ai-solution-art > div,
+    .ai-capability-frame, .ai-pathway-node, .research-principle-card,
+    .research-domain-tabs button, .research-domain-summary, .research-capabilities li,
+    .quantum-lab-stage, .quantum-access, .quantum-compute, .quantum-steps > div,
+    .frontier-frame, .story-art, .identity-story, .showcase-panel, .purpose-card,
+    .stakeholder-row, .solution-row, .technology-card, .contact-enquiry-grid article,
+    .legal-current-site, .cookie-controls
+  ) {
+    /* Existing sticky and positioned card layouts take precedence. */
+    position: relative;
+    &:not(.audience-hub, .org-journey li):hover::after,
+    &:is(.audience-hub, .org-journey li):hover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(108deg, transparent 12%, #ffffff08 50%, transparent 88%)
+        -150% 0 / 58% 100% no-repeat;
+      animation: card-shine .32s ease-out both;
+    }
+  }
+}
+@keyframes card-shine {
+  from { background-position: -150% 0; }
+  to { background-position: 250% 0; }
+}
+
 /* Cards share an interaction across routes. Touch layouts keep their resting geometry. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   #root .app:not(.motion-paused) main :is(
